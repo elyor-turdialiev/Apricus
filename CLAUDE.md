@@ -13,6 +13,13 @@ Apricus Online School (Riga): one-to-one online tutoring. One product with two f
 | Before every preview or deploy | `apricus-qa` |
 | Netlify features | the matching `netlify-*` skill; `.claude/skills/netlify-skills-router.md` says which |
 | UI design, tokens, a11y, copy | `frontend-design`, `design-system`, `accessibility-review`, `ux-copy` |
+| Generative motion and art (sunrise, stars, the climb) | `algorithmic-art` |
+| Static graphics: share images, posters, social posts (PNG/PDF) | `canvas-design` |
+| Automated browser checks and screenshots of the local site | `webapp-testing` (needs Playwright + Chromium; ask Elio before installing) |
+
+The last three come from github.com/anthropics/skills (Apache 2.0; source commit in each `SOURCE.md`). Their templates load p5.js and Google Fonts from CDNs: fine for local sketches, never on apricusonline.com (self-host everything; port finished generative pieces to plain canvas). The five design skills also ship in Anthropic's Design and frontend-design plugins; when both exist, the plugin copy loads.
+
+The project lives in `Apricus 01/` (moved there on 15 Dec 2026); its parent folder `Apricus Claude/` holds nothing else.
 
 ## Hard rules (never break)
 
