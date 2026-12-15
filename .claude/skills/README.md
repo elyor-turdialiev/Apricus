@@ -1,6 +1,6 @@
 # Skills for Claude Code: Apricus
 
-23 skills that Claude Code loads automatically when a task needs them.
+26 skills that Claude Code loads automatically when a task needs them.
 
 ## Install (one step)
 
@@ -35,6 +35,14 @@ If you'd rather have Netlify keep its skills up to date for you, install them as
 | `accessibility-review` | WCAG 2.1 AA audits |
 | `design-handoff` | specs for a developer |
 | `ux-copy` | buttons, errors, empty states, onboarding text |
+
+**Graphics** (Anthropic, Apache 2.0, from github.com/anthropics/skills, added 15 December 2026):
+
+| Skill | Used when |
+|---|---|
+| `algorithmic-art` | generative art and motion in code (flow fields, particles, light) |
+| `canvas-design` | finished static graphics as PNG or PDF: share images, posters, social posts |
+| `webapp-testing` | automated browser checks and screenshots of the local site (needs Playwright) |
 
 **Netlify** (official, MIT): `netlify-identity` (logins and roles), `netlify-database` (Postgres), `netlify-blobs` (homework audio, photos, materials), `netlify-functions`, `netlify-edge-functions`, `netlify-forms`, `netlify-ai-gateway` (the AI speaking coach), `netlify-access-control`, `netlify-config`, `netlify-deploy`, `netlify-image-cdn`, `netlify-caching`, `netlify-frameworks`. `netlify-skills-router.md` is Netlify's own guide to which one applies when.
 
