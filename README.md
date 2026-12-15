@@ -25,7 +25,7 @@ All text lives in `src/i18n/en.json`, `ru.json` and `lv.json`, with the same key
 - Hero: `public/images/hero.webp` (square, about 1280 px).
 - Teachers: `public/images/teachers/et.webp`, `jg.webp`, `ka.webp`, `tf.webp`, `sa.webp`.
 
-The page shows them as soon as the file exists; until then it shows the placeholder or the teacher's initials.
+The page shows them as soon as the file exists; until then the hero shows a sunrise (`hero-sunrise.webp`) and each teacher card shows initials.
 
 ## The home page, top to bottom (the sales funnel)
 
@@ -65,11 +65,23 @@ The page shows them as soon as the file exists; until then it shows the placehol
 - Header logo added.
 - Preview-only code removed.
 
+**Bug sweep, 15 December 2026** (laptop and phone, EN/RU/LV):
+- The hero no longer shows a "photo goes here" placeholder; it shows a sunrise until the real photo arrives.
+- Privacy notice page added in three languages (`/en/privacy/`, `/ru/privacy/`, `/lv/privacy/`); the form and footer linked to a missing page before. Draft: Elio confirms the legal name and the 12-month deletion period.
+- Apricot text on white (2.8:1) now uses the deeper apricot (5.4:1).
+- Phone tap areas: language switch, reason bars, footer links.
+- Form fields have proper labels for screen readers; errors are announced.
+- The form keeps only the name of the site a visitor came from, not the full address.
+- RU and LV prices use a decimal comma everywhere (€209,99).
+- Smaller mountain and night-sky images for phones and laptops (srcset).
+- The Why section sits centred on phones instead of leaving the lower half empty.
+
+**Logo:** three refined vector versions shown to Elio (Classic crest, Sunrise seal, Modern line); waiting for his pick. Then: header mark, favicon, About drawing, share images.
+
 **Waiting:** Netlify site and GitHub connection (Elio's steps).
 
 **Next, Phase 1:**
 - real form handling into our own database, with an email alert
-- privacy page in three languages
 - fixed Apply bar on phones
 - SEO: meta tags, share cards, structured data, favicon, sitemap, language redirect
 - WCAG 2.1 AA, image sizes and speed
@@ -80,5 +92,5 @@ The page shows them as soon as the file exists; until then it shows the placehol
 2. Teacher photos, and the four teachers' qualifications.
 3. Confirmation of prices and payment terms.
 4. Where apricusonline.com is registered, and access to the Vercel project that serves it today.
-5. The privacy notice text, or approval of a draft.
+5. Approval of the drafted privacy notice: the school's legal name (and registration number, if any) and how long to keep applications (draft says 12 months).
 6. Whether to add French.

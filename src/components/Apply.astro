@@ -32,16 +32,16 @@ const items = [
       <div class="fs" data-step="1">
         <p class="picked"><span data-ref="picked"></span> <button type="button" class="change">{t('apply.change')}</button></p>
         <ul hidden data-ref="planNames">{PLAN_KEYS.map(k => <li data-v={k}>{t(`programmes.plans.${k}.name`)}</li>)}</ul>
-        <h3>{t('apply.q_phone')}</h3>
-        <input class="big" type="tel" name="phone" autocomplete="tel" placeholder="+371" data-ref="bPhone">
-        <input class="big" type="text" name="name" autocomplete="name" placeholder={t('apply.name_placeholder')} data-ref="bName">
-        <p class="err" data-ref="errPhone">{t('apply.err_phone')}</p>
+        <h3 id="bq-phone">{t('apply.q_phone')}</h3>
+        <input class="big" type="tel" name="phone" autocomplete="tel" placeholder="+371" data-ref="bPhone" aria-labelledby="bq-phone" aria-describedby="bq-err-phone">
+        <input class="big" type="text" name="name" autocomplete="name" placeholder={t('apply.name_placeholder')} data-ref="bName" aria-label={t('apply.name_placeholder')}>
+        <p class="err" id="bq-err-phone" data-ref="errPhone" aria-live="polite">{t('apply.err_phone')}</p>
         <div class="flow-acts"><button type="button" class="back">{t('apply.back')}</button><button type="button" class="btn btn-primary next">{t('apply.continue')}</button></div>
       </div>
       <div class="fs" data-step="2">
-        <h3>{t('apply.q_email')}</h3>
-        <input class="big" type="email" name="email" autocomplete="email" placeholder="name@example.com" data-ref="bEmail">
-        <p class="err" data-ref="errEmail">{t('apply.err_email')}</p>
+        <h3 id="bq-email">{t('apply.q_email')}</h3>
+        <input class="big" type="email" name="email" autocomplete="email" placeholder="name@example.com" data-ref="bEmail" aria-labelledby="bq-email" aria-describedby="bq-err-email">
+        <p class="err" id="bq-err-email" data-ref="errEmail" aria-live="polite">{t('apply.err_email')}</p>
         <div class="flow-acts"><button type="button" class="back">{t('apply.back')}</button><button type="submit" class="btn btn-primary">{t('apply.send')}</button></div>
         <p class="small fine">{t('apply.consent_a')} <a href={`/${lang}/privacy/`}>{t('apply.consent_link')}</a>.</p>
       </div>

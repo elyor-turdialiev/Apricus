@@ -48,6 +48,7 @@ Netlify builds with `npm run build` and publishes `dist/` (see `netlify.toml`). 
 
 ```
 src/pages/[lang]/index.astro   home page in en/ru/lv (section order = sales funnel)
+src/pages/[lang]/privacy/      privacy notice in en/ru/lv (text: i18n "privacy"; update "privacy.updated" on any change)
 src/layouts/Base.astro         <head>, fonts, header, footer, site.js
 src/components/                one component per section: Hero, Why, Programmes, Stories, About, Team, Faq, Journey, Apply
                                (+ Header, Footer, Facts, about-logo.svg)
@@ -93,7 +94,8 @@ Follow `apricus-motion`. In short: animate only transform, opacity, clip-path/ma
 ## Assets
 
 - Images: WebP or AVIF, at most about twice their displayed size; give every `<img>` width and height (no layout shift) and alt text, or `alt=""` if decorative. Licences are listed in `README.md`; credit CC BY images in the footer.
-- Teacher photos: drop `public/images/teachers/<code>.webp` (e.g. `et.webp`) and the card shows it. Hero photo: `public/images/hero.webp`.
+- Teacher photos: drop `public/images/teachers/<code>.webp` (e.g. `et.webp`) and the card shows it. Hero photo: `public/images/hero.webp` (until then the hero shows `hero-sunrise.webp`).
+- Big images ship in several widths (`mountain-chain-1600/3200.webp`, `night-sky-1600/2400.webp`) with `srcset`; make new sizes with `sharp` (already installed with Astro).
 - Logo: layers in `public/images/logo/`; header mark `public/images/apricus-logo-160.jpg` (to be replaced by the vector logo).
 
 ## Security (platform phases)

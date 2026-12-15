@@ -7,7 +7,7 @@ import sys, os, re, glob, html as H
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 ALLOW = re.compile(r'^(Apricus|apricus|Ad astra per aspera\.?|WhatsApp.*|Instagram|Facebook|Zoom|Google Meet|IELTS|TOEFL|SAT|Python|©.*|„.*|'
                    r'[A-Z]{2,3}|[A-Z][a-z]+(, \d+)?|[A-Z][a-z]+ [A-Z][a-z]+( [A-Z][a-z]+)*(, [A-Z][a-z]+ [A-Z][a-z]+( [A-Z][a-z]+)*)*|'
-                   r'.*@.*|[·\s]*[A-C][12]\+?( · [A-Z]+)*|[\d\s€.,:+–\-/·()%]+)$')
+                   r'.*@.*|(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(/\S*)?|[·\s]*[A-C][12]\+?( · [A-Z]+)*|[\d\s€.,:+–\-/·()%]+)$')
 # names, Latin, German quotes, emails, phone numbers, CEFR codes and exam names are the same in every language
 
 def texts(html):

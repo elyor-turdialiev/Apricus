@@ -24,8 +24,6 @@
     "title": "Learn one-to-one, with a teacher who knows your goal.",
     "lead": "English, Latvian, Russian, Spanish, German, Portuguese, Mathematics and Programming. Live online lessons, AI speaking practice between them, and a plan built around your deadline.",
     "see_programmes": "See the programmes",
-    "photo_label": "Hero photo",
-    "photo_note": "A real lesson, well lit, goes here.",
     "photo_alt": "A tutor beside a student who is writing at a desk"
   },
   "why": {
@@ -485,5 +483,89 @@
     "copyright": "© 2026 Apricus Online School",
     "night_sky_credit": "Night sky: ESO/S. Brunier, CC BY 4.0",
     "location": "Riga, Latvia · Teaching worldwide"
+  },
+  "privacy": {
+    "meta_title": "Privacy notice | Apricus Online School",
+    "meta_description": "How Apricus Online School uses the details you send us, and what you can ask us to do with them.",
+    "title": "Privacy notice",
+    "updated": "Updated 15 December 2026",
+    "intro": "This notice explains what we do with the details you give us on this website, and what you can ask us to do with them.",
+    "sections": [
+      {
+        "h": "Who we are",
+        "contact": true,
+        "dvi": false,
+        "p": [
+          "Apricus Online School, based in Riga, Latvia, decides how your details are used and is responsible for them. You can reach us here:"
+        ]
+      },
+      {
+        "h": "What we collect and why",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "When you send an application, we receive the programme and option you chose, your phone or WhatsApp number, your name, and your email if you add it. We also see the language of the page and the website you came from (only its name, such as instagram.com).",
+          "We use these details only to reply to you, arrange your first lesson and plan your studies. We never sell them or use them for advertising."
+        ]
+      },
+      {
+        "h": "Why we may use them",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "You asked us to contact you about lessons, so we use your details to do what you asked before any agreement is made (GDPR, Article 6(1)(b))."
+        ]
+      },
+      {
+        "h": "Students under 18",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "If the student is under 18, a parent or guardian should send the application and is our contact for it."
+        ]
+      },
+      {
+        "h": "Who else sees your details",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Our teachers and staff, only as far as their work needs it. Netlify, Inc., which hosts this website, receives the application form for us. Netlify is based in the USA, and the transfer is covered by the safeguards GDPR requires.",
+          "If you write to us on WhatsApp or by email, those services also handle your messages under their own terms."
+        ]
+      },
+      {
+        "h": "How long we keep them",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "If you don't start lessons with us, we delete your application within 12 months. If you do, we keep your details while you study with us, and afterwards only as long as the law requires."
+        ]
+      },
+      {
+        "h": "Cookies and tracking",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "This website uses no cookies and does not track you. Our fonts are stored on our own site, so opening a page shares nothing with font providers."
+        ]
+      },
+      {
+        "h": "Your rights",
+        "contact": false,
+        "dvi": true,
+        "p": [
+          "You can ask us to show you, correct or delete your details, to send you a copy, or to stop or limit how we use them. Write to the email above and we will reply within one month.",
+          "You can also complain to the Data State Inspectorate of Latvia (Datu valsts inspekcija):"
+        ]
+      },
+      {
+        "h": "Changes to this notice",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "If this notice changes, we update the date at the top of the page."
+        ]
+      }
+    ]
   }
 }

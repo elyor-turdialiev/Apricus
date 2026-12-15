@@ -1,0 +1,31 @@
+---
+/* Privacy notice, in every language. Text lives in src/i18n/<lang>.json under "privacy"; contacts in src/data/site.ts.
+   Linked from the footer and from the application form. Update the date in "privacy.updated" whenever it changes. */
+import Base from '../../../layouts/Base.astro';
+import { LANGS, useT, type Lang } from '../../../i18n';
+import { CONTACT } from '../../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const { t, tv } = useT(lang);
+const sections = tv<{ h: string; p: string[]; contact: boolean; dvi: boolean }[]>('privacy.sections');
+---
+<Base lang={lang} path="privacy/" title={t('privacy.meta_title')} description={t('privacy.meta_description')}>
+<main class="pv">
+  <div class="wrap">
+    <h1>{t('privacy.title')}</h1>
+    <p class="pv-date">{t('privacy.updated')}</p>
+    <p class="lead">{t('privacy.intro')}</p>
+    {sections.map(s => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.p.map(x => <p>{x}</p>)}
+        {s.contact && <ul class="pv-contact"><li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li><li><a href={CONTACT.whatsappUrl}>WhatsApp {CONTACT.whatsapp}</a></li></ul>}
+        {s.dvi && <p><a href="https://www.dvi.gov.lv">www.dvi.gov.lv</a></p>}
+      </section>
+    ))}
+  </div>
+</main>
+</Base>

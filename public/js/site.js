@@ -130,7 +130,8 @@
     window.apricusSetProgramme = v => { if (pick(v)) go(1); if (prevSet) prevSet(v); };
     if (params.get('plan')) $('bPlan').value = params.get('plan');
     if (params.get('programme') && pick(params.get('programme'))) go(1);
-    $('srcPage').value = document.referrer || '';
+    // only the site a visitor came from (e.g. instagram.com), never the full address, which can carry personal details
+    try { $('srcPage').value = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { $('srcPage').value = ''; }
     form.addEventListener('submit', ev => {
       const email = $('bEmail').value.trim();
       const bad = email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);

@@ -24,8 +24,6 @@
     "title": "Mācieties individuāli ar skolotāju, kurš zina jūsu mērķi.",
     "lead": "Angļu, latviešu, krievu, spāņu, vācu, portugāļu valoda, matemātika un programmēšana. Tiešsaistes nodarbības, runāšanas prakse ar MI starp tām un plāns, veidots pēc jūsu termiņa.",
     "see_programmes": "Skatīt programmas",
-    "photo_label": "Galvenais foto",
-    "photo_note": "Šeit būs īstas nodarbības foto.",
     "photo_alt": "Pasniedzējs blakus skolēnam, kurš raksta pie galda"
   },
   "why": {
@@ -485,5 +483,89 @@
     "copyright": "© 2026 Apricus Online School",
     "night_sky_credit": "Nakts debesis: ESO/S. Brunier, CC BY 4.0",
     "location": "Rīga, Latvija · Mācām visā pasaulē"
+  },
+  "privacy": {
+    "meta_title": "Privātuma paziņojums | Apricus Online School",
+    "meta_description": "Kā Apricus Online School izmanto jūsu nosūtītos datus un ko jūs varat lūgt mums ar tiem darīt.",
+    "title": "Privātuma paziņojums",
+    "updated": "Atjaunināts 2026. gada 15. decembrī",
+    "intro": "Šeit paskaidrots, ko mēs darām ar datiem, kurus jūs norādāt šajā vietnē, un ko jūs varat lūgt mums ar tiem darīt.",
+    "sections": [
+      {
+        "h": "Kas mēs esam",
+        "contact": true,
+        "dvi": false,
+        "p": [
+          "Apricus Online School (Rīga, Latvija) nosaka, kā jūsu dati tiek izmantoti, un ir par tiem atbildīga. Sazināties ar mums varat šeit:"
+        ]
+      },
+      {
+        "h": "Kādus datus mēs saņemam un kāpēc",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Kad nosūtāt pieteikumu, mēs saņemam izvēlēto programmu un nodarbību veidu, jūsu tālruņa vai WhatsApp numuru, vārdu un, ja to norādāt, e-pasta adresi. Mēs redzam arī lapas valodu un vietni, no kuras atnācāt (tikai tās nosaukumu, piemēram, instagram.com).",
+          "Šos datus izmantojam tikai, lai jums atbildētu, vienotos par pirmo nodarbību un sastādītu mācību plānu. Mēs tos nekad nepārdodam un neizmantojam reklāmai."
+        ]
+      },
+      {
+        "h": "Uz kāda pamata",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Jūs paši lūdzāt ar jums sazināties par nodarbībām, tāpēc mēs izmantojam jūsu datus, lai izpildītu šo lūgumu pirms līguma noslēgšanas (VDAR 6. panta 1. punkta b) apakšpunkts)."
+        ]
+      },
+      {
+        "h": "Skolēni, kuri jaunāki par 18 gadiem",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Ja skolēnam vēl nav 18 gadu, pieteikumu nosūta vecāks vai aizbildnis, un viņš ir mūsu kontaktpersona."
+        ]
+      },
+      {
+        "h": "Kas vēl redz jūsu datus",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Mūsu skolotāji un darbinieki, un tikai tik daudz, cik tas vajadzīgs darbam. Netlify, Inc., kas uztur šo vietni, mūsu vārdā saņem pieteikumu veidlapas. Uzņēmums atrodas ASV, un datu nosūtīšanu aizsargā VDAR prasītās garantijas.",
+          "Ja rakstāt mums WhatsApp vai e-pastā, jūsu ziņas apstrādā arī šie pakalpojumi saskaņā ar saviem noteikumiem."
+        ]
+      },
+      {
+        "h": "Cik ilgi mēs glabājam datus",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Ja nesākat pie mums mācīties, mēs pieteikumu izdzēšam 12 mēnešu laikā. Ja sākat, glabājam jūsu datus, kamēr mācāties pie mums, un pēc tam tikai tik ilgi, cik to prasa likums."
+        ]
+      },
+      {
+        "h": "Sīkdatnes un izsekošana",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Šī vietne neizmanto sīkdatnes un jūs neizseko. Fonti glabājas mūsu pašu vietnē, tāpēc, atverot lapu, nekas netiek nodots fontu pakalpojumu sniedzējiem."
+        ]
+      },
+      {
+        "h": "Jūsu tiesības",
+        "contact": false,
+        "dvi": true,
+        "p": [
+          "Jūs varat lūgt mums parādīt, labot vai dzēst jūsu datus, nosūtīt to kopiju vai pārtraukt vai ierobežot to izmantošanu. Rakstiet uz iepriekš norādīto e-pastu, un mēs atbildēsim viena mēneša laikā.",
+          "Jūs varat arī iesniegt sūdzību Datu valsts inspekcijā:"
+        ]
+      },
+      {
+        "h": "Izmaiņas paziņojumā",
+        "contact": false,
+        "dvi": false,
+        "p": [
+          "Ja šis paziņojums mainīsies, mēs atjaunināsim datumu lapas augšā."
+        ]
+      }
+    ]
   }
 }

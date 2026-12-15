@@ -1,6 +1,6 @@
 ---
-/* 1. Hero: the promise. The photo slot shows a placeholder until a real lesson photo is added
-   as public/images/hero.webp (then the <img> is rendered). */
+/* 1. Hero: the promise. Until a real lesson photo is added as public/images/hero.webp,
+   the box shows a sunrise over the mountains (apricus: sunlit), so visitors never see a placeholder. */
 import fs from 'node:fs';
 import { useT, type Lang } from '../i18n';
 import Facts from './Facts.astro';
@@ -17,6 +17,8 @@ const hasPhoto = fs.existsSync('public/images/hero.webp');
       <div class="acts" style="margin-top:32px"><a class="btn btn-primary" href="#book">{t('nav.apply')}</a><a class="btn btn-ghost" href="#programmes">{t('hero.see_programmes')}</a></div>
       <Facts lang={lang} />
     </div>
-    <figure class="photo"><figcaption><b>{t('hero.photo_label')}</b>{t('hero.photo_note')}</figcaption>{hasPhoto && <img src="/images/hero.webp" alt={t('hero.photo_alt')} width="640" height="640">}</figure>
+    <figure class="photo">{hasPhoto
+      ? <img src="/images/hero.webp" alt={t('hero.photo_alt')} width="640" height="640" fetchpriority="high">
+      : <img src="/images/hero-sunrise.webp" alt="" width="1200" height="875" fetchpriority="high">}</figure>
   </div>
 </section>
