@@ -1,0 +1,27 @@
+---
+/* 8. How it works: Ad astra per aspera. A pinned scene: the sun rises behind the mountain chain (hardships), crosses
+   the sky while you climb (effort), sets in apricot, and the real night sky comes out (the stars you reach).
+   Seven steps, one per scroll stop. Without JS or with reduced motion: a still night scene with every step listed. */
+import { useT, type Lang } from '../i18n';
+import { CONTACT } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tv } = useT(lang);
+const steps = tv<{ label: string; title: string; text: string }[]>('journey.items');
+const N = steps.length;
+---
+<section class="band journey" id="start" style={`--n:${N}`}>
+  <div class="j-stage">
+    <div class="j-sky" aria-hidden="true"></div>
+    <img class="j-stars" src="/images/night-sky.webp" alt="" width="3360" height="1500" loading="lazy">
+    <div class="j-sun" aria-hidden="true"></div>
+    <img class="j-mtn" src="/images/mountain-chain.webp" alt="" width="4624" height="1069" loading="lazy">
+    <div class="wrap j-ui">
+      <div class="j-panel">
+        <div class="j-top"><h2>{t('journey.title')}</h2><div class="j-dots" aria-label={t('journey.steps_label')}>{steps.map((s, k) => <button type="button" data-i={k} class={k === 0 ? 'on' : undefined}><span>{s.label}</span></button>)}</div></div>
+        <div class="j-now"><ol class="j-steps">{steps.map((s, k) => <li class={k === 0 ? 'on' : undefined}><span class="n">{t('journey.step_of', { n: k + 1, total: N })}</span><h3>{s.title}</h3><p class="d">{s.text}</p></li>)}</ol>
+        <div class="acts"><a class="btn btn-primary" href={`/${lang}/#book`}>{t('nav.apply')}</a><a class="btn btn-ghost" href={CONTACT.whatsappUrl}>{t('journey.whatsapp')}</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>

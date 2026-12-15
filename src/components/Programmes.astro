@@ -1,0 +1,38 @@
+---
+/* 3. Programmes: the offer. A mountain chain slides so the pin sits on one summit per programme as you scroll;
+   a click opens the programme's details (ways to take it, prices, who it's for) in a dialog. */
+import { useT, type Lang } from '../i18n';
+import { PROGRAMMES, PRICE, PEAKS } from '../data/programmes';
+import { teacherName } from '../data/teachers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tv } = useT(lang);
+const home = `/${lang}/`;
+const first = PROGRAMMES[0];
+const rows = PROGRAMMES.map(p => ({
+  ...p,
+  name: t(`programmes.items.${p.slug}.name`),
+  level: t(`programmes.items.${p.slug}.level`),
+  who: tv<{ title: string; text: string }[]>(`programmes.items.${p.slug}.who`),
+  ways: p.ways.map(([k, override]) => {
+    const price = override ?? PRICE[k];
+    return { k, name: t(`programmes.plans.${k}.name`), per: t(`programmes.plans.${k}.per`), price: price === 'ask' ? t('programmes.ask_us') : price };
+  }),
+}));
+---
+<section class="band" id="programmes">
+  <div class="wrap">
+    <h2>{t('programmes.title')}</h2>
+    <p class="lead one-line">{t('programmes.lead')}</p>
+    <div class="picker">
+      <div class="disc-wrap"><div class="chain-wrap" data-chain data-peak="0" data-peaks={JSON.stringify(PEAKS)}><div class="chain"><img src="/images/mountain-chain.webp" alt={t('programmes.chain_alt')} width="4624" height="1069"><img class="next" src="/images/mountain-chain.webp" alt="" width="4624" height="1069"></div><div class="summit" aria-hidden="true"><i class="dot"></i><svg class="pin" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.6" r="4.4"/></svg><b>{first.code}</b></div></div></div>
+      <div class="rows" role="group" aria-label={t('programmes.list_label')}>{rows.map((p, i) => (
+        <div class="row card" role="button" tabindex="0" aria-haspopup="dialog" aria-pressed={i === 0 ? 'true' : 'false'} data-code={p.code} data-name={p.name}>
+          <span class="badge" aria-hidden="true">{p.code}</span>
+          <div><h3>{p.name}</h3><div class="lv">{p.level}</div></div>
+          <span class="arr" aria-hidden="true"></span><template class="det"><div class="pd-head"><span class="badge" aria-hidden="true">{p.code}</span><div><h3>{p.name}</h3><div class="lv">{p.level}</div></div></div><div class="opts">{p.ways.map(w => <a class={p.hot === w.k ? 'opt hot' : 'opt'} href={`${home}?programme=${p.slug}&plan=${w.k}#book`}><span class="on">{w.name}</span><span class="op"><b>{w.price}</b> {w.per}</span></a>)}</div><ul class="pts">{p.who.map(x => <li><b>{x.title}</b><span>{x.text}</span></li>)}</ul><p class="meta">{t('programmes.lesson_meta')}</p>{p.teachers.length > 0 && <p class="by"><span>{t('programmes.taught_by')}</span> {p.teachers.map(teacherName).join(', ')}</p>}<a class="btn btn-primary go" href={`${home}?programme=${p.slug}#book`}>{t('programmes.apply')}</a></template>
+        </div>))}</div>
+      <dialog class="pdlg" aria-label={t('programmes.dialog_label')}><button type="button" class="pd-x" aria-label={t('programmes.close')}>×</button><div class="pd-body"></div></dialog>
+    </div>
+  </div>
+</section>

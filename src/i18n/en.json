@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "title": "Apricus Online School | One-to-one lessons in languages, maths and programming",
+    "description": "Thirteen years of teaching, built into a school. One-to-one online lessons in 9 programmes."
+  },
+  "nav": {
+    "programmes": "Programmes",
+    "about": "About",
+    "team": "Team",
+    "faq": "FAQ",
+    "how": "How it works",
+    "apply": "Apply now",
+    "menu": "Menu",
+    "main": "Main",
+    "language": "Language"
+  },
+  "facts": {
+    "years": "13 years",
+    "teaching": "teaching",
+    "students": "students taught",
+    "teachers": "teachers"
+  },
+  "hero": {
+    "title": "Learn one-to-one, with a teacher who knows your goal.",
+    "lead": "English, Latvian, Russian, Spanish, German, Portuguese, Mathematics and Programming. Live online lessons, AI speaking practice between them, and a plan built around your deadline.",
+    "see_programmes": "See the programmes",
+    "photo_label": "Hero photo",
+    "photo_note": "A real lesson, well lit, goes here.",
+    "photo_alt": "A tutor beside a student who is writing at a desk"
+  },
+  "why": {
+    "title_a": "Everything",
+    "title_b": "turns around you.",
+    "reasons_label": "Reasons",
+    "items": [
+      {
+        "tab": "Teachers",
+        "title": "Personal Teacher",
+        "text": "Qualified, experienced teachers working one to one with you. More than 600 students taught, from first words to exam results and new careers."
+      },
+      {
+        "tab": "AI Coach",
+        "title": "AI Speaking Coach",
+        "text": "Practise speaking between lessons. The AI coach listens and gives you instant feedback, right on our platform."
+      },
+      {
+        "tab": "Your Plan",
+        "title": "Personalised Plan",
+        "text": "Built around your timetable and the way you like to learn. For children, we also plan around their character, strengths and weaknesses."
+      },
+      {
+        "tab": "Exams",
+        "title": "Exam Mastery",
+        "text": "Latvian state exams, SAT, IELTS and TOEFL. We have prepared many students for the Latvian state exams. Start a year or two ahead, and we prepare you properly."
+      },
+      {
+        "tab": "Materials",
+        "title": "Up-to-date Materials",
+        "text": "Current exam formats and real-life topics, never an outdated textbook."
+      },
+      {
+        "tab": "Speaking Club",
+        "title": "Live Speaking Club",
+        "text": "Small-group conversation practice in several languages, between your one-to-one lessons."
+      }
+    ]
+  },
+  "programmes": {
+    "title": "Nine programmes. One consistent standard.",
+    "lead": "One-to-one and online, built around your level and deadline, not a fixed syllabus.",
+    "list_label": "Programmes",
+    "chain_alt": "A snowy mountain chain",
+    "dialog_label": "Programme",
+    "close": "Close",
+    "lesson_meta": "60 minutes · one-to-one · Zoom or Google Meet",
+    "taught_by": "Taught by",
+    "apply": "Apply for this programme",
+    "ask_us": "Ask us",
+    "plans": {
+      "single": {
+        "name": "One-Hour Teacher",
+        "per": "/ lesson"
+      },
+      "8-lessons": {
+        "name": "8 lessons a month",
+        "per": "/ month"
+      },
+      "exams": {
+        "name": "English for Exams",
+        "per": "/ month"
+      },
+      "business": {
+        "name": "Business English",
+        "per": "/ month"
+      },
+      "semester": {
+        "name": "Semester Assistant",
+        "per": "/ semester"
+      },
+      "club": {
+        "name": "Speaking Club",
+        "per": ""
+      }
+    },
+    "items": {
+      "english": {
+        "name": "English",
+        "level": "A1 to C2 · Most requested",
+        "who": [
+          {
+            "title": "School students",
+            "text": "From around ten years old, with parents kept informed."
+          },
+          {
+            "title": "Exam candidates",
+            "text": "IELTS and TOEFL, planned backwards from your test date."
+          },
+          {
+            "title": "Adults",
+            "text": "Conversation, or the English you need for work or a move."
+          },
+          {
+            "title": "Speaking Club",
+            "text": "Small groups: the one exception to one-to-one."
+          }
+        ]
+      },
+      "business-english": {
+        "name": "Business English",
+        "level": "B1+ · Professional",
+        "who": [
+          {
+            "title": "Professionals",
+            "text": "For people who need English at work, not on a certificate."
+          },
+          {
+            "title": "Your real material",
+            "text": "Lessons are built from your real documents and real meetings: presentations, negotiations, and the email you rewrite four times."
+          },
+          {
+            "title": "Writing that improves",
+            "text": "Your written English is reviewed every week."
+          }
+        ]
+      },
+      "programming": {
+        "name": "Programming & IT",
+        "level": "New · Complete beginners",
+        "who": [
+          {
+            "title": "Complete beginners",
+            "text": "No experience needed. Python and web basics from zero."
+          },
+          {
+            "title": "Something that runs",
+            "text": "You'll build something small that actually runs in the first few lessons. No month of theory first."
+          }
+        ]
+      },
+      "latvian": {
+        "name": "Latvian",
+        "level": "All levels",
+        "who": [
+          {
+            "title": "School students",
+            "text": "Support with the Latvian school curriculum, alongside the term."
+          },
+          {
+            "title": "Life in Latvia",
+            "text": "Practical Latvian for residence, work, and daily life."
+          }
+        ]
+      },
+      "russian": {
+        "name": "Russian",
+        "level": "Beginner to Advanced",
+        "who": [
+          {
+            "title": "From the alphabet",
+            "text": "Beginners start with the alphabet and build up from there."
+          },
+          {
+            "title": "To fluency",
+            "text": "Cases are introduced as you need them, not as a table to memorise."
+          }
+        ]
+      },
+      "spanish": {
+        "name": "Spanish",
+        "level": "A1 to B2",
+        "who": [
+          {
+            "title": "Speaking from day one",
+            "text": "You'll be speaking in the first lesson, badly, and that's the point."
+          },
+          {
+            "title": "Grammar when you need it",
+            "text": "Grammar arrives when you need it, not before."
+          }
+        ]
+      },
+      "german": {
+        "name": "German",
+        "level": "A1 to B2",
+        "who": [
+          {
+            "title": "Cases, head-on",
+            "text": "Cases and word order are tackled head-on rather than postponed. They're the whole difficulty, and delaying doesn't help."
+          }
+        ]
+      },
+      "portuguese": {
+        "name": "Portuguese",
+        "level": "Beginner to Intermediate",
+        "who": [
+          {
+            "title": "All four skills",
+            "text": "Speaking, listening, reading and writing, from beginner to intermediate."
+          },
+          {
+            "title": "Pronunciation first",
+            "text": "Extra time goes to the pronunciation that puts most people off early."
+          }
+        ]
+      },
+      "mathematics": {
+        "name": "Mathematics",
+        "level": "School level",
+        "who": [
+          {
+            "title": "School students",
+            "text": "School-level Maths, from around ten years old. For students under 18 we keep a parent informed."
+          },
+          {
+            "title": "The real gap",
+            "text": "Most difficulty at fourteen turns out to be an unfixed gap from eleven. We look for it before anything else."
+          }
+        ]
+      }
+    }
+  },
+  "stories": {
+    "title": "Our students, in their own words",
+    "lead": "Unedited. Exactly as they sent them.",
+    "captions": {
+      "bekzod": "Now an English teacher",
+      "maruf": "General English",
+      "dostonbek": "B2 · IELTS",
+      "aleksandra": "Speaking B1 · General English",
+      "aziz": "General English"
+    }
+  },
+  "about": {
+    "latin": "(Latin): sunny, warmed by the sun",
+    "title": "A school named after sunlight.",
+    "intro": "We named the school after what a good lesson feels like: what was cold and unclear starts to make sense, and you leave with more energy than you came with.",
+    "chapters": [
+      {
+        "title": "The mountains are the hard part.",
+        "text": "Learning is a climb, and we don't pretend otherwise. Every student reaches a steep stretch: a plateau, a hard exam, a language that won't click. That is where real progress is made."
+      },
+      {
+        "title": "The laurel is learning that never stops.",
+        "text": "Laurel crowned those who mastered something. For us it means learning that keeps going, for our students and for our teachers."
+      },
+      {
+        "title": "The circle is our family.",
+        "text": "Teachers, students and parents, all on the same side. However steep the climb, you never make it alone."
+      }
+    ],
+    "motto_text": "Through hardships to the stars. It is our motto, and the promise behind every lesson.",
+    "logo_title": "The Apricus logo"
+  },
+  "langs": {
+    "english": "English",
+    "latvian": "Latvian",
+    "russian": "Russian",
+    "spanish": "Spanish",
+    "german": "German",
+    "portuguese": "Portuguese"
+  },
+  "team": {
+    "title": "The people who'll actually be teaching you.",
+    "lead": "Eight teachers and growing. Open a profile to see their background and qualifications.",
+    "list_label": "Teachers",
+    "dialog_label": "Teacher",
+    "card_more": "Background and qualifications",
+    "qual_title": "Qualifications",
+    "qual_todo": "Qualifications to be added",
+    "people": {
+      "ET": {
+        "role": "Founder & Senior English teacher",
+        "bio": "Founder. Thirteen years teaching English, from first words to IELTS.",
+        "speaks": "Speaks Russian · English · Latvian",
+        "quals": [
+          "Founder of Apricus",
+          "Thirteen years of teaching experience",
+          "IELTS preparation"
+        ],
+        "quote": "“I've been teaching for thirteen years. What I've learned is that progress doesn't come from method alone. It comes from paying attention. Knowing when a student is bored, when they're bluffing, when they're one explanation away from it clicking. Apricus is built so that kind of attention is the standard, not the exception.”"
+      },
+      "JG": {
+        "role": "English & Latvian teacher",
+        "bio": "Teaches English and Latvian, and explains in Latvian, Russian or English.",
+        "speaks": "Speaks Latvian · Russian · English",
+        "quals": [],
+        "quote": "“In my lessons I always try to understand my students: how they are feeling, their way of thinking. I encourage students to believe in themselves no matter what. I touch the future. I teach.”"
+      },
+      "KA": {
+        "role": "English teacher",
+        "bio": "Teaches English, and explains in English or Russian.",
+        "speaks": "Speaks English · Russian",
+        "quals": [],
+        "quote": "“Grow stronger in mind, language, and character, every single day.”"
+      },
+      "TF": {
+        "role": "Portuguese & Spanish teacher",
+        "bio": "From Brazil, based in Latvia. Teaches Portuguese and Spanish through English.",
+        "speaks": "Speaks English · Portuguese · Spanish",
+        "quals": [],
+        "quote": "“I'm from Brazil, currently living in Latvia. I teach Portuguese and Spanish in English.”"
+      },
+      "SA": {
+        "role": "German & Russian teacher",
+        "bio": "Teaches German and Russian, and explains in German, Russian or English.",
+        "speaks": "Speaks German · Russian · English",
+        "quals": [],
+        "quote_translation": "Whoever knows no foreign language knows nothing of their own.",
+        "quote": "„Wer fremde Sprachen nicht kennt, weiß nichts von seiner eigenen.“"
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions we're asked most.",
+    "items": [
+      {
+        "q": "How much do lessons cost, and how do I pay?",
+        "a": [
+          "Most students take a monthly package: 8 lessons a month for €176, which is €22 a lesson. English for exams is €209.99 a month, Business English €259.99 a month, and the Semester Assistant for school students €259.99 a term. A single lesson is €25.",
+          "You pay for your package in advance, at the start of each month or term."
+        ]
+      },
+      {
+        "q": "What does a lesson look like?",
+        "a": [
+          "Every lesson is live, online and one to one: 60 minutes with your teacher on Zoom or Google Meet. Between lessons you practise on our platform with the AI speaking coach and your study materials."
+        ]
+      },
+      {
+        "q": "How is my timetable set?",
+        "a": [
+          "You choose the days and times that suit you, and we match you with a teacher who is available then. Lessons run Monday to Saturday, 09:00 to 21:00 Riga time. Need to move a lesson? Give us twelve hours' notice and we move it."
+        ]
+      },
+      {
+        "q": "What happens in the first lesson?",
+        "a": [
+          "Your teacher finds your real level and learns what you are aiming for, and the lesson already teaches you something real. Afterwards you get a written plan: a target, a timeline and the cost."
+        ]
+      },
+      {
+        "q": "Do you prepare for the Latvian state exams?",
+        "a": [
+          "Yes, it is one of the things we do most. We prepare students for the centralised exams in English, Latvian and Mathematics, using past papers and the exact task types, so nothing on the day is new. The best results come from starting a year or two before the exam."
+        ]
+      },
+      {
+        "q": "Which exam do I need: IELTS, TOEFL or SAT?",
+        "a": [
+          "IELTS and TOEFL prove your English for universities, visas and jobs abroad. The SAT is for admission to universities in the US. If you are not sure which one your goal needs, we work it out with you before you spend a month preparing for the wrong test."
+        ]
+      },
+      {
+        "q": "Do you teach children as well as adults?",
+        "a": [
+          "Both. Children from around ten years old, with parents kept informed of progress, and adults of any age."
+        ]
+      },
+      {
+        "q": "Can I change my teacher?",
+        "a": [
+          "Yes, at any time, and you don't have to explain why. Most students keep one main teacher, and some also work with a second teacher, for example in the Speaking Club."
+        ]
+      },
+      {
+        "q": "I understand a lot but freeze when I have to speak. Can you help?",
+        "a": [
+          "That's the most common problem we see. The AI speaking coach lets you practise out loud every day between lessons, and the Speaking Club, run in several languages, puts you in a real conversation with a small group, led by a teacher."
+        ]
+      },
+      {
+        "q": "I've studied for years without real progress. Why would this be different?",
+        "a": [
+          "Usually the lessons were built for a group, not for you. Every Apricus lesson is one to one, and your plan is built around your goal, then adjusted as you go."
+        ]
+      },
+      {
+        "q": "Can my employer pay for Business English?",
+        "a": [
+          "Yes. Business English lessons are built from your real documents, meetings and emails, and the invoice can be addressed to your employer."
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "title": "How it works: through hardships to the stars.",
+    "steps_label": "Steps",
+    "step_of": "Step {n} of {total}",
+    "whatsapp": "Message on WhatsApp",
+    "items": [
+      {
+        "label": "Apply",
+        "title": "Send your application.",
+        "text": "Your goal, the programme and how to reach you. Two minutes, and we reply within a day."
+      },
+      {
+        "label": "First lesson",
+        "title": "Meet your teacher.",
+        "text": "Your first lesson finds your level and already teaches you something real."
+      },
+      {
+        "label": "Your plan",
+        "title": "Get your written plan.",
+        "text": "Target, timeline and price, in writing. You decide, with no sales calls."
+      },
+      {
+        "label": "Lessons",
+        "title": "Learn every week and track your progress.",
+        "text": "Regular lessons with your teacher, plus Speaking Club and AI practice in between. Your progress is tracked, so you always see it."
+      },
+      {
+        "label": "The hard part",
+        "title": "Push through the plateau.",
+        "text": "Everyone hits one. We analyse your weak points and work on them until they stop holding you back."
+      },
+      {
+        "label": "Checkpoints",
+        "title": "See how far you've come.",
+        "text": "Regular reviews show what has improved and what comes next."
+      },
+      {
+        "label": "Your goal",
+        "title": "Reach the goal you came for.",
+        "text": "An exam passed, a move abroad, a conversation you can finally hold."
+      }
+    ]
+  },
+  "apply": {
+    "title": "Apply to Apricus",
+    "lead": "Three short questions. We reply within a day, usually within a few hours.",
+    "honeypot": "Company",
+    "q_interest": "What are you interested in?",
+    "choose": "Choose a programme",
+    "options_label": "Programmes",
+    "club_level": "Small groups",
+    "not_sure": "Not sure yet",
+    "not_sure_level": "We help you choose",
+    "change": "Change",
+    "q_phone": "What's your phone or WhatsApp number?",
+    "name_placeholder": "Your name",
+    "err_phone": "Please add a number we can reach you on.",
+    "back": "Back",
+    "continue": "Continue",
+    "q_email": "And your email?",
+    "err_email": "That email doesn't look right.",
+    "send": "Send application",
+    "consent_a": "By sending, you agree that Apricus uses these details to process your application, as described in the",
+    "consent_link": "privacy notice",
+    "thanks_title": "Application received.",
+    "thanks_text": "We'll contact you on WhatsApp within a few hours, always within a day, to arrange your first lesson.",
+    "preview_note": "Preview only: nothing was sent.",
+    "prefer_write": "Prefer to write?"
+  },
+  "footer": {
+    "school_name": "Apricus Online School",
+    "about": "One-to-one online lessons in languages, exam preparation, Business English, Mathematics and Programming. Based in Riga, teaching worldwide.",
+    "school": "School",
+    "help": "Help",
+    "privacy": "Privacy",
+    "careers": "Careers",
+    "hiring": "Hiring teachers: Physics, Chemistry, Japanese",
+    "send_cv": "Send your CV",
+    "contact": "Contact",
+    "hours": "Mon–Sat, 09:00–21:00 (Riga)",
+    "copyright": "© 2026 Apricus Online School",
+    "night_sky_credit": "Night sky: ESO/S. Brunier, CC BY 4.0",
+    "location": "Riga, Latvia · Teaching worldwide"
+  }
+}

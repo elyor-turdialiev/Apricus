@@ -1,0 +1,14 @@
+---
+/* 7. FAQ: objections, most asked first. One answer open at a time (details name="faq"). */
+import { useT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tv } = useT(lang);
+const items = tv<{ q: string; a: string[] }[]>('faq.items');
+---
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>{t('faq.title')}</h2>
+    <div class="qa-grid">{items.map(x => <details class="qa" name="faq"><summary>{x.q}<span class="qx" aria-hidden="true"></span></summary><div class="ans">{x.a.map(p => <p>{p}</p>)}</div></details>)}</div>
+  </div>
+</section>

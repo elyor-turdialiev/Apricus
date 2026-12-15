@@ -1,0 +1,32 @@
+---
+/* The home page, in every language. Section order is the sales funnel: promise, reasons, offer, proof, story,
+   people, objections, process, application (see .claude/skills/apricus-brand). */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Why from '../../components/Why.astro';
+import Programmes from '../../components/Programmes.astro';
+import Stories from '../../components/Stories.astro';
+import About from '../../components/About.astro';
+import Team from '../../components/Team.astro';
+import Faq from '../../components/Faq.astro';
+import Journey from '../../components/Journey.astro';
+import Apply from '../../components/Apply.astro';
+import { LANGS, useT, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const { t } = useT(lang);
+---
+<Base lang={lang} title={t('meta.title')} description={t('meta.description')}>
+<Hero lang={lang} />
+<Why lang={lang} />
+<Programmes lang={lang} />
+<Stories lang={lang} />
+<About lang={lang} />
+<Team lang={lang} />
+<Faq lang={lang} />
+<Journey lang={lang} />
+<Apply lang={lang} />
+</Base>

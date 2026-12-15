@@ -1,0 +1,20 @@
+---
+import { LANGS, LANG_LABEL, useT, type Lang } from '../i18n';
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const { t } = useT(lang);
+const home = `/${lang}/`;
+const NAV = [['nav.programmes', 'programmes'], ['nav.about', 'about'], ['nav.team', 'team'], ['nav.faq', 'faq'], ['nav.how', 'start']];
+const links = NAV.map(([k, id]) => ({ label: t(k), href: `${home}#${id}` }));
+---
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href={home}><img src="/images/apricus-logo-160.jpg" alt="" width="40" height="40">Apricus</a>
+    <nav class="nav" aria-label={t('nav.main')}>{links.map(l => <a href={l.href}>{l.label}</a>)}</nav>
+    <a class="btn btn-primary nav-apply" href={`${home}#book`}>{t('nav.apply')}</a>
+    <div class="lang" aria-label={t('nav.language')}>{LANGS.map(l => <a href={`/${l}/${path}`} aria-current={l === lang ? 'page' : undefined} hreflang={l} lang={l}>{LANG_LABEL[l]}</a>)}</div>
+    <details class="menu"><summary>{t('nav.menu')}</summary>
+      <nav aria-label={t('nav.main')}>{links.map(l => <a href={l.href}>{l.label}</a>)}</nav>
+    </details>
+  </div>
+</header>

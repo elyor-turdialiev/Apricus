@@ -1,0 +1,21 @@
+---
+import { useT, type Lang } from '../i18n';
+import { CONTACT } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const home = `/${lang}/`;
+const cv = `mailto:${CONTACT.email}?subject=Teaching%20application`;
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about"><a class="brand" href={home}><img src="/images/apricus-logo-160.jpg" alt="" width="40" height="40">{t('footer.school_name')}</a><p>{t('footer.about')}</p></div>
+      <div><h4>{t('footer.school')}</h4><ul><li><a href={`${home}#programmes`}>{t('nav.programmes')}</a></li><li><a href={`${home}#about`}>{t('nav.about')}</a></li><li><a href={`${home}#team`}>{t('nav.team')}</a></li></ul></div>
+      <div><h4>{t('footer.help')}</h4><ul><li><a href={`${home}#faq`}>{t('nav.faq')}</a></li><li><a href={`${home}#book`}>{t('nav.apply')}</a></li><li><a href={`${home}privacy/`}>{t('footer.privacy')}</a></li></ul></div>
+      <div><h4>{t('footer.careers')}</h4><ul><li>{t('footer.hiring')}</li><li><a href={cv}>{t('footer.send_cv')}</a></li></ul></div>
+      <div><h4>{t('footer.contact')}</h4><ul><li><a href={CONTACT.whatsappUrl}>WhatsApp {CONTACT.whatsapp}</a></li><li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li><li><a href={CONTACT.instagram}>Instagram</a></li><li><a href={CONTACT.facebook}>Facebook</a></li><li>{t('footer.hours')}</li></ul></div>
+    </div>
+    <div class="legal"><span>{t('footer.copyright')}</span><span>{t('footer.night_sky_credit')}</span><span>{t('footer.location')}</span></div>
+  </div>
+</footer>

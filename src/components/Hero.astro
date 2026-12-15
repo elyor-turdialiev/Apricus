@@ -1,0 +1,22 @@
+---
+/* 1. Hero: the promise. The photo slot shows a placeholder until a real lesson photo is added
+   as public/images/hero.webp (then the <img> is rendered). */
+import fs from 'node:fs';
+import { useT, type Lang } from '../i18n';
+import Facts from './Facts.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const hasPhoto = fs.existsSync('public/images/hero.webp');
+---
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>{t('hero.title')}</h1>
+      <p>{t('hero.lead')}</p>
+      <div class="acts" style="margin-top:32px"><a class="btn btn-primary" href="#book">{t('nav.apply')}</a><a class="btn btn-ghost" href="#programmes">{t('hero.see_programmes')}</a></div>
+      <Facts lang={lang} />
+    </div>
+    <figure class="photo"><figcaption><b>{t('hero.photo_label')}</b>{t('hero.photo_note')}</figcaption>{hasPhoto && <img src="/images/hero.webp" alt={t('hero.photo_alt')} width="640" height="640">}</figure>
+  </div>
+</section>

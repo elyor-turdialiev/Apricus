@@ -1,0 +1,9 @@
+/* Student testimonials: exactly as the students wrote them, typos included. Never edit or translate.
+   Only the caption after the name (the course) is translated, under stories.captions.<id>. */
+export const TESTIMONIALS = [
+  { id: 'bekzod', who: 'Bekzod, 19', text: "Hello, My name is Bekzod, l am 19 years old and I would say Mr Elior's lessons were the most valuable and unforgettable. Thanks to him, Nowadays I am an English teacher and have improved all my English skills. Taking the chance, I want to thank him for all the effort and work spent on us." },
+  { id: 'maruf', who: 'Maruf, 23', text: "Hello! My name is Maruf. I'm 23. It was great to study English with mr. Elyor. I've got a lot of experience from him and wanna thank him for all the lessons he taught us." },
+  { id: 'dostonbek', who: 'Dostonbek, 21', text: "Hello. My name is Dostonbek. I'm 21. My English teacher Mr. Elyor deserves all appreciations and respect. I learned from him how to be confident of myself, patience and to study hard. In addition, I gained various ways of thinking and processing ideas, which improved me positively. Finally, I am thankful and grateful for him for what he did in which it led me to success." },
+  { id: 'aleksandra', who: 'Aleksandra', text: "Hi, my name is Aleksandra, the course Elyor conducted was impeccable, useful and interesting with a lot of new emotions. I realy liked his teaching style, not ordinary and less formal, and it allowed me to be myself without any hesitation or stress speak fluent in English. In a word it was super amazing!" },
+  { id: 'aziz', who: 'Aziz, 25', text: "Hey! I am Aziz.. l am 25. l am so proud to have such an amazing instructor and friend like Elyor! He helped me to improve my English skills! The way he teaches students is amazing. Thanks for the motivation and support!!!" },
+];

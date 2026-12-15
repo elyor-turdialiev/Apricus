@@ -1,0 +1,16 @@
+---
+/* 2. Why Apricus: "Everything turns around you." A pinned, scroll-driven sunrise drawn on a canvas from photo layers
+   (see public/js/site.js "Why Apricus"); one reason per scroll stop. Sun position data: src/data/sunrise.json. */
+import { useT, type Lang } from '../i18n';
+import SUN from '../data/sunrise.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tv } = useT(lang);
+const items = tv<{ tab: string; title: string; text: string }[]>('why.items');
+const f = (n: number) => n.toFixed(4);
+---
+<section class="band radiance" id="why" style={`--n:${items.length}`}>
+  <div class="wrap">
+    <div class="rd-stage"><div class="rd-l"><h2 class="rd-h">{t('why.title_a')} <span>{t('why.title_b')}</span></h2><ol class="rd-steps">{items.map((r, n) => <li class={n === 0 ? 'on' : undefined}><h3>{r.title}</h3><p>{r.text}</p></li>)}</ol><div class="rd-dots" aria-label={t('why.reasons_label')}>{items.map((r, n) => <button type="button" data-i={n} class={n === 0 ? 'on' : undefined}><span>{r.tab}</span></button>)}</div></div><div class="rd-r" aria-hidden="true" data-sx={f(SUN.sx)} data-sy={f(SUN.sy)} data-hz={f(SUN.hz)} data-ft={f(SUN.frontTop)} data-ar={f(SUN.ar)} style={`aspect-ratio:${f(SUN.ar)}`}><img class="rd-bg" src="/images/sunrise.webp" alt="" width="2000" height="1458" decoding="async" hidden><img class="rd-dawn" src="/images/sunrise-dawn.webp" alt="" width="2000" height="1458" decoding="async" hidden><img class="rd-front" src="/images/sunrise-front.webp" alt="" width="2000" height="386" decoding="async" hidden><img class="rd-light" src="/images/sunlight.webp" alt="" width="1600" height="1600" decoding="async" hidden><canvas class="rd-sun"></canvas></div></div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+/* 9. Apply: three short questions, one at a time (interest, number, email), plus WhatsApp.
+   Posts as a Netlify Form named "booking" (honeypot field "company"); the flow is in public/js/site.js "Booking flow". */
+import { useT, type Lang } from '../i18n';
+import { PROGRAMMES, PLAN_KEYS } from '../data/programmes';
+import { CONTACT } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const items = [
+  ...PROGRAMMES.map(p => ({ v: p.slug, n: t(`programmes.items.${p.slug}.name`), l: t(`programmes.items.${p.slug}.level`) })),
+  { v: 'speaking-club', n: t('programmes.plans.club.name'), l: t('apply.club_level') },
+  { v: 'not-sure', n: t('apply.not_sure'), l: t('apply.not_sure_level') },
+];
+---
+<section class="band" id="book">
+  <div class="wrap">
+    <h2>{t('apply.title')}</h2>
+    <p class="lead">{t('apply.lead')}</p>
+    <form class="card flow" id="bookForm" data-ref="bookForm" name="booking" method="POST" action={`/${lang}/?sent=1#book`} data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="booking"><input type="hidden" name="site_language" value={lang}><input type="hidden" name="source_page" data-ref="srcPage" value="">
+      <input type="hidden" name="programme" data-ref="bProg" value=""><input type="hidden" name="plan" data-ref="bPlan" value="">
+      <p class="hp" aria-hidden="true"><label>{t('apply.honeypot')} <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="flow-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="fs on" data-step="0">
+        <h3>{t('apply.q_interest')}</h3>
+        <div class="dd">
+          <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">{t('apply.choose')}</span></button>
+          <ul class="dd-list" role="listbox" aria-label={t('apply.options_label')} hidden>{items.map(o => <li class="dd-opt" role="option" data-v={o.v} tabindex="-1"><span class="n">{o.n}</span><span class="l">{o.l}</span></li>)}</ul>
+        </div>
+      </div>
+      <div class="fs" data-step="1">
+        <p class="picked"><span data-ref="picked"></span> <button type="button" class="change">{t('apply.change')}</button></p>
+        <ul hidden data-ref="planNames">{PLAN_KEYS.map(k => <li data-v={k}>{t(`programmes.plans.${k}.name`)}</li>)}</ul>
+        <h3>{t('apply.q_phone')}</h3>
+        <input class="big" type="tel" name="phone" autocomplete="tel" placeholder="+371" data-ref="bPhone">
+        <input class="big" type="text" name="name" autocomplete="name" placeholder={t('apply.name_placeholder')} data-ref="bName">
+        <p class="err" data-ref="errPhone">{t('apply.err_phone')}</p>
+        <div class="flow-acts"><button type="button" class="back">{t('apply.back')}</button><button type="button" class="btn btn-primary next">{t('apply.continue')}</button></div>
+      </div>
+      <div class="fs" data-step="2">
+        <h3>{t('apply.q_email')}</h3>
+        <input class="big" type="email" name="email" autocomplete="email" placeholder="name@example.com" data-ref="bEmail">
+        <p class="err" data-ref="errEmail">{t('apply.err_email')}</p>
+        <div class="flow-acts"><button type="button" class="back">{t('apply.back')}</button><button type="submit" class="btn btn-primary">{t('apply.send')}</button></div>
+        <p class="small fine">{t('apply.consent_a')} <a href={`/${lang}/privacy/`}>{t('apply.consent_link')}</a>.</p>
+      </div>
+    </form>
+    <div class="card thanks" data-ref="bookThanks" hidden><div class="tick" aria-hidden="true">✓</div><h3>{t('apply.thanks_title')}</h3><p>{t('apply.thanks_text')}</p><p class="small" data-ref="previewNote" hidden>{t('apply.preview_note')}</p></div>
+    <p class="small flow-alt">{t('apply.prefer_write')} <a href={CONTACT.whatsappUrl}>WhatsApp {CONTACT.whatsapp}</a></p>
+  </div>
+</section>

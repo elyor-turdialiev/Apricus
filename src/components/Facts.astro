@@ -1,0 +1,8 @@
+---
+import { useT, type Lang } from '../i18n';
+import { FACTS } from '../data/site';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls = 'facts' } = Astro.props;
+const { t } = useT(lang);
+---
+<div class={cls}><span><b>{t('facts.years')}</b> {t('facts.teaching')}</span><span><b>{FACTS.students}</b> {t('facts.students')}</span><span><b>{FACTS.teachers}</b> {t('facts.teachers')}</span></div>

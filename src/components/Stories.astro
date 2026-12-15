@@ -1,0 +1,16 @@
+---
+/* 4. Stories: proof. Testimonials exactly as the students wrote them (never edited, never translated). */
+import { useT, type Lang } from '../i18n';
+import { TESTIMONIALS } from '../data/testimonials';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = useT(lang);
+const [feat, ...rest] = TESTIMONIALS.map(q => ({ ...q, caption: t(`stories.captions.${q.id}`) }));
+---
+<section class="band" id="stories">
+  <div class="wrap">
+    <h2>{t('stories.title')}</h2>
+    <p class="lead">{t('stories.lead')}</p>
+    <div class="quotes"><figure class="quote qfeat"><span class="qmark" aria-hidden="true">“</span><blockquote>{feat.text}</blockquote><figcaption class="who"><b>{feat.who}</b> · {feat.caption}</figcaption></figure><div class="qrow"><div class="qtrack">{[false, true].map(hide => rest.map(q => <figure class="quote" aria-hidden={hide ? 'true' : undefined}><blockquote>{q.text}</blockquote><figcaption class="who"><b>{q.who}</b> · {q.caption}</figcaption></figure>))}</div></div></div>
+  </div>
+</section>

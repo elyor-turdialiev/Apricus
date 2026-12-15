@@ -1,0 +1,29 @@
+---
+/* 6. Team: one card per teacher; a click opens their statement (as they wrote it) and qualifications.
+   A teacher photo appears automatically once public/images/teachers/<code>.webp exists (e.g. et.webp). */
+import fs from 'node:fs';
+import { useT, type Lang } from '../i18n';
+import { TEACHERS } from '../data/teachers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, tv } = useT(lang);
+const cards = TEACHERS.map(x => {
+  const p = `team.people.${x.code}`;
+  return {
+    ...x,
+    role: t(`${p}.role`), bio: t(`${p}.bio`), speaks: t(`${p}.speaks`), quote: t(`${p}.quote`),
+    quals: tv<string[]>(`${p}.quals`),
+    translation: tv<Record<string, string>>(p).quote_translation,
+    langs: x.teaches.map(l => t(`langs.${l}`)),
+    photo: fs.existsSync(`public/images/teachers/${x.code.toLowerCase()}.webp`) ? `/images/teachers/${x.code.toLowerCase()}.webp` : '',
+  };
+});
+---
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>{t('team.title')}</h2>
+    <p class="lead">{t('team.lead')}</p>
+    <div class="team-grid" role="group" aria-label={t('team.list_label')}>{cards.map(c => <button type="button" class="card tcard" data-t={c.code} data-name={c.name} aria-haspopup="dialog">{c.photo ? <span class="tp"><img src={c.photo} alt={c.name} loading="lazy"></span> : <span class="tp" aria-hidden="true"><span class="tp-ini">{c.code}</span></span>}<span class="tc-n">{c.name}</span><span class="tc-l">{c.langs.map((l, i) => <Fragment>{i > 0 && <i>·</i>}<span>{l}</span></Fragment>)}</span><span class="tc-b">{t('team.card_more')}</span><template class="det"><div class="pd-head"><span class="tface" aria-hidden="true">{c.code}</span><div><h3>{c.name}</h3><div class="lv">{c.role}</div></div></div><p class="tbio">{c.bio}</p><blockquote class="tq">{c.quote}</blockquote>{c.translation && <p class="tr">{c.translation}</p>}<h4 class="tqh">{t('team.qual_title')}</h4><ul class="tql">{c.quals.length ? c.quals.map(q => <li>{q}</li>) : <li class="todo">{t('team.qual_todo')}</li>}</ul><div class="teaches">{c.langs.map(l => <span>{l}</span>)}</div><p class="meta">{c.speaks}</p></template></button>)}</div>
+    <dialog class="pdlg" aria-label={t('team.dialog_label')}><button type="button" class="pd-x" aria-label={t('programmes.close')}>×</button><div class="pd-body"></div></dialog>
+  </div>
+</section>
