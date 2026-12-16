@@ -90,11 +90,11 @@ The page shows them as soon as the file exists; until then the hero shows a sunr
 - cookie-free funnel events
 
 **Still needed from Elio:**
-1. A real lesson photo for the hero.
-2. Teacher photos, and the four teachers' qualifications.
+1. (Done 16 Dec 2026: the hero is the classroom photo, see item 8.)
+2. Photos of the other teachers (Elio's is in), and the four teachers' qualifications.
 3. Confirmation of prices and payment terms.
 4. Where apricusonline.com is registered, and access to the Vercel project that serves it today.
 5. Approval of the drafted privacy notice: the school's legal name (and registration number, if any) and how long to keep applications (draft says 12 months).
 6. Whether to add French.
 7. The TikTok profile link (put it in `CONTACT.tiktok` in `src/data/site.ts`; the footer icon appears once it is set).
-8. Confirmation that the students in the hero photo (the classroom, `public/images/hero.webp`) agreed to appear on the site. Until then, keep it off production.
+8. Confirmation that the students in the hero photo (the classroom, `public/images/hero.webp`) agreed to appear on the site. Until then the file stays on Elio's Mac only, out of git, because this repository is public; without it the hero shows the sunrise picture.
