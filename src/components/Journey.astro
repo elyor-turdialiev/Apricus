@@ -18,7 +18,7 @@ const N = steps.length;
     <img class="j-mtn" src="/images/mountain-chain-1600.webp" srcset="/images/mountain-chain-1600.webp 1600w, /images/mountain-chain-3200.webp 3200w, /images/mountain-chain.webp 4624w" sizes="(max-width: 820px) 1100px, 100vw" alt="" width="4624" height="1069" loading="lazy">
     <div class="wrap j-ui">
       <div class="j-panel">
-        <div class="j-top"><h2>{t('journey.title')}</h2><div class="j-dots" aria-label={t('journey.steps_label')}>{steps.map((s, k) => <button type="button" data-i={k} class={k === 0 ? 'on' : undefined}><span>{s.label}</span></button>)}</div></div>
+        <div class="j-top"><h2>{t('journey.title')}</h2><div class="j-dots" aria-label={t('journey.steps_label')}>{steps.map((s, k) => <button type="button" data-i={k} class={k === 0 ? 'on' : undefined} aria-label={s.label}></button>)}</div></div>
         <div class="j-now"><ol class="j-steps">{steps.map((s, k) => <li class={k === 0 ? 'on' : undefined}><span class="n">{t('journey.step_of', { n: k + 1, total: N })}</span><h3>{s.title}</h3><p class="d">{s.text}</p></li>)}</ol>
         <div class="acts"><a class="btn btn-primary" href={`/${lang}/#book`}>{t('nav.apply')}</a><a class="btn btn-ghost" href={CONTACT.whatsappUrl}>{t('journey.whatsapp')}</a></div></div>
       </div>

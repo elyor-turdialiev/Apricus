@@ -24,7 +24,7 @@ The project lives in `Apricus 01/` (moved there on 15 Dec 2026); its parent fold
 ## Hard rules (never break)
 
 - **Never call anything "free"**, in any language (бесплатно, bezmaksas). The first lesson is not free. That includes "free" meaning available: write "available".
-- **Logo:** Elio's own. All five elements stay, with their meaning: circle = family, sun rays = improvement (*apricus*, sunlit), mountains = hardships, laurel = learning that never stops, APRICUS wordmark under the wreath. Shapes and lettering may be refined (Elio approved this on 15 Dec 2026, original colours: gold, maroon, navy). Never invent another mark.
+- **Logo:** Elio's own, final since 15 Dec 2026; the kit is `brand/logo/` (read its README before using the logo anywhere). All five elements stay, with their meaning: circle = family, sun rays = improvement (*apricus*, sunlit), mountains = hardships, laurel = learning that never stops, and the name "Apricus" between the mountains and the laurel, in Funnel Display Bold (the site's heading face). Colours: gold, maroon, navy, ink. **On the website the logo appears only in About**, always with the name in it (it assembles itself as you scroll); the header and footer show the name as text, no logo (Elio, 15 Dec 2026). The no-word symbol is for outside places only (profile pictures, app icons), never added to the site. Never redraw it by hand or invent another mark: change `tools/logo/` and rebuild.
 - **Three languages everywhere** (EN, RU, LV), platform included. No English on a RU or LV screen. Russian must read naturally, not as a literal translation.
 - **Student testimonials** stay exactly as written and are never translated.
 - **GitHub + Netlify only.** Netlify Identity (`@netlify/identity`, not the old widget), Netlify Database, Blobs, Functions, Edge Functions, AI Gateway. Ask Elio before any paid service or third-party tool: cost, tradeoffs, native alternative.
@@ -51,7 +51,7 @@ src/pages/[lang]/index.astro   home page in en/ru/lv (section order = sales funn
 src/pages/[lang]/privacy/      privacy notice in en/ru/lv (text: i18n "privacy"; update "privacy.updated" on any change)
 src/layouts/Base.astro         <head>, fonts, header, footer, site.js
 src/components/                one component per section: Hero, Why, Programmes, Stories, About, Team, Faq, Journey, Apply
-                               (+ Header, Footer, Facts, about-logo.svg)
+                               (+ Header, Footer, Facts, about-logo.svg: built by tools/logo/build.mjs, never edit by hand)
 src/i18n/{en,ru,lv}.json       all text, one catalogue per language, same keys
 src/i18n/index.ts              useT(lang) → t('key'), tv('key'); build fails on a missing key or shape mismatch
 src/data/                      language-neutral data: programmes + prices + summit coordinates, teachers,
@@ -59,7 +59,9 @@ src/data/                      language-neutral data: programmes + prices + summ
 src/styles/site.css            all styles and design tokens
 public/js/site.js              all behaviour (scroll scenes, pop-ups, booking flow, FAQ), plain script
 public/images/                 photos, textures, logo layers (images/logo/), original logo (images/logo/source/)
-tools/                         one-off scripts (catalogue migration, logo layer tools)
+tools/                         one-off scripts (catalogue migration, logo layer tools);
+                               tools/logo/ builds the logo kit and the About logo: node tools/logo/build.mjs
+brand/logo/                    final logo kit: SVG, PNG, icons, profile picture, usage guide (not served)
 docs/brief.md                  Elio's brief
 ```
 
@@ -84,6 +86,11 @@ The old Python static build (`Apricus/website/`) is kept on disk for reference o
 
 - Component classes are prefixed per section (`rd-` Why, `ab-` About, `j-` Journey, `pd-` dialogs, `tc-` team cards). Class clashes broke features twice (`rows`, `.steps`, `.usp`, `.chips`).
 - Pop-ups: a `<template class="det">` inside the trigger is copied into the section's `<dialog class="pdlg">`. Esc closes; focus returns to the trigger.
+- Footer (16 Dec 2026): white like the page; four short columns (the name and one line; Contact: the number and email as text, then round icons for WhatsApp, Instagram, Facebook and TikTok, from `src/data/icons.ts`, Elio 16 Dec 2026; Hours, with a live open/closed status from Riga time and the hours in the visitor's own time when they are abroad; Careers) and the legal row on the same grid, so everything lines up. No programme list, no big headline, no extra "Apply now" (the Apply section is right above), never the logo; keep the ESO night-sky credit. History: Elio rejected the dark "Ad astra" footer (too dark, the giant name too much) and three white drafts ("the content and the alignment of the text is weird and looks messy"). This version awaits his OK.
+- Links (Elio, 16 Dec 2026): one style in the header and footer. Pointing at a link grows a thin 1px line under the words, and the same thin line marks the section you are reading and the current language. No orange or other colour change on hover, no thick lines. Links inside running text keep a thin underline.
+- How it works: equal progress lines with no names under them, like Why (Elio, 16 Dec 2026); each line keeps its name for screen readers.
+- Apply: "Prefer to write?" is itself the WhatsApp link, with the WhatsApp icon and no phone number beside it (Elio, 16 Dec 2026).
+- Teacher cards: every card shows one short line of the teacher's own words in the same style (`team.people.<code>.card_quote` when the full `quote` is long); the profile keeps the full statement (Elio, 16 Dec 2026).
 - Primary action everywhere is "Apply now" → `#book`. Keep an action's name the same through the flow ("Apply now" → "Send application" → "Application received.").
 - Programme/plan links carry `?programme=<slug>&plan=<key>#book`; the booking flow pre-fills from them.
 
@@ -95,8 +102,9 @@ Follow `apricus-motion`. In short: animate only transform, opacity, clip-path/ma
 
 - Images: WebP or AVIF, at most about twice their displayed size; give every `<img>` width and height (no layout shift) and alt text, or `alt=""` if decorative. Licences are listed in `README.md`; credit CC BY images in the footer.
 - Teacher photos: drop `public/images/teachers/<code>.webp` (e.g. `et.webp`) and the card shows it. Hero photo: `public/images/hero.webp` (until then the hero shows `hero-sunrise.webp`).
+- Photos chosen by Elio (16 Dec 2026): the hero is a full classroom of students with Elio in the back row (`hero.webp`, 1200 square); his teacher card is `et.webp`, a close square crop of him in a striped shirt at a graduation (the no-sunglasses one). Photos are converted with `sharp`, which also removes the phone's location data. Elio chose the classroom over the earlier selfie of him with four students (16 Dec 2026), knowing it shows a group class and that he is small in it; don't suggest swapping it back. Any photo with other identifiable people needs their OK before it goes live (GDPR: their faces are personal data); for the classroom photo that OK is still open.
 - Big images ship in several widths (`mountain-chain-1600/3200.webp`, `night-sky-1600/2400.webp`) with `srcset`; make new sizes with `sharp` (already installed with Astro).
-- Logo: layers in `public/images/logo/`; header mark `public/images/apricus-logo-160.jpg` (to be replaced by the vector logo).
+- Logo: final files in `brand/logo/`. The site uses it in one place: About (`src/components/about-logo.svg`, written by `node tools/logo/build.mjs`; motion in `public/js/site.js` "About logo"). No browser-tab icon yet (it would need the no-word symbol; ask Elio). The old raster logo files (`public/images/apricus-logo-160.jpg`, the layers in `public/images/logo/`) are no longer used; delete them only with Elio's OK.
 
 ## Security (platform phases)
 

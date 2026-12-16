@@ -7,13 +7,12 @@ description: How Apricus handles English, Russian and Latvian — the translatio
 
 Every screen exists in English, Russian and Latvian, marketing site and platform alike. Elio checks RU and LV, but they must be right before he sees them.
 
-## Workflow (current static site)
+## Workflow (Astro site)
 
-- English text lives in `build.py`. Translations are exact-match pairs in `i18n/home_v2.py` (takes priority), `i18n/home.py`, `i18n/pages.py`.
-- Rebuild: `python3 build.py && python3 translate.py && python3 preview.py`.
-- Text is matched after trimming, so keys must have no leading or trailing spaces. Inline pieces are separate keys: e.g. "Our motto is" + `<i>Ad astra per aspera</i>` + ": through hardships…".
-- Changing an English sentence means changing its key in the i18n files too, or that line silently stays English.
-- If the stack moves to a framework, keep one message catalogue per language with the same keys, and keep this glossary.
+- All text lives in three catalogues with the same keys: `src/i18n/en.json`, `ru.json`, `lv.json`. Components read it with `t('key')` and `tv('key')` (`src/i18n/index.ts`).
+- Change a text in all three files under the same key, in the same commit. `npm run build` fails if a key is missing or the shapes differ (for example a list with four items in English and three in Russian).
+- After a build, `npm run check:i18n` lists any English left on the RU and LV pages.
+- Names, prices, phone numbers, codes and the Latin motto live in `src/data/`, not in the catalogues.
 
 ## Rules
 
@@ -23,7 +22,11 @@ Every screen exists in English, Russian and Latvian, marketing site and platform
   - "See how far you've come." → «Оцените, какой путь уже пройден.»
   - "Most difficulty at fourteen…" → «…трудности в восьмом классе — это незакрытый пробел из пятого.»
 - Address the reader as «вы» (RU) and "jūs" (LV).
-- Latvian state exams: «централизованные экзамены» / "centralizētie eksāmeni".
+- Latvian state exams (16 Dec 2026: Apricus prepares for both 9th and 12th grade). Say it the way parents in Riga do:
+  - Both together: EN "the Latvian state exams" (or "the state exams in 9th and 12th grade"); RU «экзамены за 9-й и 12-й класс»; LV "eksāmeni 9. un 12. klasē".
+  - 12th grade only: EN "the 12th-grade centralised exams"; RU «централизованные экзамены за 12-й класс»; LV "centralizētie eksāmeni 12. klasē".
+  - Exam names stay as they are: IELTS, TOEFL, SAT, Goethe-Zertifikat. The SAT parts are translated: RU «Чтение и письмо», «Математика»; LV "lasīšana un rakstīšana", "matemātika".
+- The AI speaking coach is not live yet: EN "coming soon", RU «скоро появится», LV "drīzumā būs pieejams".
 - Russian prices use a comma for decimals: €209,99. Latvian too: €209,99. English: €209.99.
 - Never translate student testimonials or the Latin motto *Ad astra per aspera*.
 - Short UI labels must fit: check them in the narrowest layout (phone, and six equal tabs on a laptop). Pick a shorter word rather than letting labels wrap into each other.
@@ -42,7 +45,7 @@ Every screen exists in English, Russian and Latvian, marketing site and platform
 | Personal Teacher | Личный преподаватель | Personīgais skolotājs |
 | AI Speaking Coach | ИИ-тренер по разговорной речи | MI runāšanas treneris |
 | Personalised Plan | Индивидуальный план | Personalizēts plāns |
-| Exam Mastery | Подготовка к экзаменам | Eksāmenu meistarība |
+| Exam Mastery | Подготовка к экзаменам | Gatavošanās eksāmeniem |
 | Up-to-date Materials | Актуальные материалы | Aktuāli materiāli |
 | Speaking Club | Разговорный клуб | Sarunu klubs |
 | Business English | Деловой английский | Biznesa angļu valoda |

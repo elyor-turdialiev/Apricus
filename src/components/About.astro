@@ -1,19 +1,20 @@
 ---
-/* 5. About Apricus: the text tells what each part of the logo means, chapter by chapter, while Elio's own logo
-   is drawn beside it piece by piece as you scroll (rays, mountain, laurel, circle, wordmark).
-   The logo layers are in public/images/logo/; the drawing is in public/js/site.js "About logo". */
+/* 5. About Apricus: the text tells what each part of the logo means, chapter by chapter, while Elio's logo
+   assembles itself beside it as you scroll (rays, mountains, laurel, circle, the name). This is the only place
+   on the site that shows the logo. The SVG is built by tools/logo/build.mjs; the motion is in public/js/site.js "About logo". */
 import { useT, type Lang } from '../i18n';
-import Facts from './Facts.astro';
 import logoSvg from './about-logo.svg?raw';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const { t, tv } = useT(lang);
 const chapters = tv<{ title: string; text: string }[]>('about.chapters');
-const svg = logoSvg.replaceAll('{R}', '/').replace('>The Apricus logo<', `>${t('about.logo_title')}<`);
+// the three promises under the motto; **bold** marks the key words, so each language keeps its own word order
+const promises = tv<string[]>('about.promises');
+const svg = logoSvg.replace('>The Apricus logo<', `>${t('about.logo_title')}<`);
 ---
 <section class="band about2" id="about">
   <div class="wrap ab-grid">
-    <div class="ab-text"><div class="ab-ch on" data-k="0"><p class="def"><b lang="la">apricus</b> <span>{t('about.latin')}</span></p><h2>{t('about.title')}</h2><p class="ab-p">{t('about.intro')}</p></div>{chapters.map((c, i) => <div class="ab-ch" data-k={i + 1}><h3>{c.title}</h3><p class="ab-p">{c.text}</p></div>)}<div class="ab-ch" data-k={chapters.length + 1}><h3><i lang="la">Ad astra per aspera.</i></h3><p class="ab-p">{t('about.motto_text')}</p><Facts lang={lang} class="facts ab-facts" /></div></div>
+    <div class="ab-text"><div class="ab-ch on" data-k="0"><p class="def"><b lang="la">apricus</b> <span>{t('about.latin')}</span></p><h2>{t('about.title')}</h2><p class="ab-p">{t('about.intro')}</p></div>{chapters.map((c, i) => <div class="ab-ch" data-k={i + 1}><h3>{c.title}</h3><p class="ab-p">{c.text}</p></div>)}<div class="ab-ch" data-k={chapters.length + 1}><h3><i lang="la">Ad astra per aspera.</i></h3><p class="ab-p">{t('about.motto_text')}</p><ul class="facts ab-facts ab-promises">{promises.map(x => <li>{x.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? <b>{part}</b> : part)}</li>)}</ul></div></div>
     <div class="ab-fig"><div class="ab-emb"><Fragment set:html={svg} /></div></div>
   </div>
 </section>

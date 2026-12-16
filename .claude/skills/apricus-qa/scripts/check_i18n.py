@@ -5,10 +5,11 @@ ru/ and lv/. Text identical to the English is reported, except names, codes, num
 import sys, os, re, glob, html as H
 
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
-ALLOW = re.compile(r'^(Apricus|apricus|Ad astra per aspera\.?|WhatsApp.*|Instagram|Facebook|Zoom|Google Meet|IELTS|TOEFL|SAT|Python|©.*|„.*|'
+ALLOW = re.compile(r'^(Apricus|apricus|Ad astra per aspera\.?|English|Русский|Latviešu|WhatsApp.*|Instagram|Facebook|TikTok|Zoom|Google Meet|IELTS|TOEFL|SAT|Python|©.*|„.*|'
                    r'[A-Z]{2,3}|[A-Z][a-z]+(, \d+)?|[A-Z][a-z]+ [A-Z][a-z]+( [A-Z][a-z]+)*(, [A-Z][a-z]+ [A-Z][a-z]+( [A-Z][a-z]+)*)*|'
                    r'.*@.*|(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(/\S*)?|[·\s]*[A-C][12]\+?( · [A-Z]+)*|[\d\s€.,:+–\-/·()%]+)$')
-# names, Latin, German quotes, emails, phone numbers, CEFR codes and exam names are the same in every language
+# names, Latin, German quotes, emails, phone numbers, CEFR codes, exam names and the language switch (each
+# language named in itself) are the same in every language
 
 def texts(html):
     html = re.sub(r'<script.*?</script>|<style.*?</style>|<blockquote>.*?</blockquote>|<figure class="quote.*?</figure>', '', html, flags=re.S)   # testimonials stay as written

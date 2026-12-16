@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Apricus Online School | One-to-one lessons in languages, maths and programming",
-    "description": "Thirteen years of teaching, built into a school. One-to-one online lessons in 9 programmes."
+    "title": "Apricus Online School | One-to-one lessons: state exams, IELTS, TOEFL, SAT",
+    "description": "One-to-one online lessons from a Riga school with 13 years of teaching: preparation for the Latvian state exams, IELTS, TOEFL and SAT, and lessons in languages, Mathematics and Programming."
   },
   "nav": {
     "programmes": "Programmes",
@@ -21,10 +21,10 @@
     "teachers": "teachers"
   },
   "hero": {
-    "title": "Learn one-to-one, with a teacher who knows your goal.",
-    "lead": "English, Latvian, Russian, Spanish, German, Portuguese, Mathematics and Programming. Live online lessons, AI speaking practice between them, and a plan built around your deadline.",
+    "title": "On exam day, nothing will catch you off guard.",
+    "lead": "Preparation for the Latvian state exams, IELTS, TOEFL and SAT. English, Latvian, Russian, Spanish, German, Portuguese, Mathematics and Programming. Live online lessons, one to one, with a plan built around your deadline.",
     "see_programmes": "See the programmes",
-    "photo_alt": "A tutor beside a student who is writing at a desk"
+    "photo_alt": "Elyor in a full classroom of students"
   },
   "why": {
     "title_a": "Everything",
@@ -37,19 +37,14 @@
         "text": "Qualified, experienced teachers working one to one with you. More than 600 students taught, from first words to exam results and new careers."
       },
       {
-        "tab": "AI Coach",
-        "title": "AI Speaking Coach",
-        "text": "Practise speaking between lessons. The AI coach listens and gives you instant feedback, right on our platform."
-      },
-      {
-        "tab": "Your Plan",
-        "title": "Personalised Plan",
-        "text": "Built around your timetable and the way you like to learn. For children, we also plan around their character, strengths and weaknesses."
-      },
-      {
         "tab": "Exams",
         "title": "Exam Mastery",
-        "text": "Latvian state exams, SAT, IELTS and TOEFL. We have prepared many students for the Latvian state exams. Start a year or two ahead, and we prepare you properly."
+        "text": "Latvian state exams in 9th and 12th grade, IELTS, TOEFL, SAT and the Goethe-Zertifikat. We train on past papers and the real task types, so nothing on the day is new. Start a year or two ahead for the best results."
+      },
+      {
+        "tab": "Your plan",
+        "title": "Personalised Plan",
+        "text": "Built around your timetable and the way you like to learn. For children, we also plan around their character, strengths and weaknesses."
       },
       {
         "tab": "Materials",
@@ -58,8 +53,13 @@
       },
       {
         "tab": "Speaking Club",
-        "title": "Live Speaking Club",
-        "text": "Small-group conversation practice in several languages, between your one-to-one lessons."
+        "title": "Speaking Club",
+        "text": "Small-group conversation practice in several languages, led by a teacher, between your one-to-one lessons."
+      },
+      {
+        "tab": "AI Coach",
+        "title": "AI Speaking Coach",
+        "text": "Coming soon. Between lessons you will practise speaking out loud, and the AI coach will listen and give you instant feedback."
       }
     ]
   },
@@ -107,11 +107,11 @@
         "who": [
           {
             "title": "School students",
-            "text": "From around ten years old, with parents kept informed."
+            "text": "From around ten years old, with parents kept informed, all the way to the state exams in 9th and 12th grade."
           },
           {
             "title": "Exam candidates",
-            "text": "IELTS and TOEFL, planned backwards from your test date."
+            "text": "IELTS, TOEFL and the SAT Reading and Writing section, planned backwards from your test date."
           },
           {
             "title": "Adults",
@@ -164,6 +164,10 @@
             "text": "Support with the Latvian school curriculum, alongside the term."
           },
           {
+            "title": "State exams",
+            "text": "The Latvian language exams in 9th and 12th grade, on past papers and the real task types."
+          },
+          {
             "title": "Life in Latvia",
             "text": "Practical Latvian for residence, work, and daily life."
           }
@@ -179,7 +183,11 @@
           },
           {
             "title": "To fluency",
-            "text": "Cases are introduced as you need them, not as a table to memorise."
+            "text": "Cases come in as you need them, not as a table to memorise, all the way to fluent conversation."
+          },
+          {
+            "title": "Exams",
+            "text": "The state exams in Russian as a foreign language, 9th and 12th grade."
           }
         ]
       },
@@ -193,7 +201,7 @@
           },
           {
             "title": "Grammar when you need it",
-            "text": "Grammar arrives when you need it, not before."
+            "text": "Each grammar point comes in when a conversation needs it, not a chapter ahead."
           }
         ]
       },
@@ -203,7 +211,11 @@
         "who": [
           {
             "title": "Cases, head-on",
-            "text": "Cases and word order are tackled head-on rather than postponed. They're the whole difficulty, and delaying doesn't help."
+            "text": "Cases and word order are tackled head-on rather than postponed. That's where most of the difficulty is, and putting it off doesn't help."
+          },
+          {
+            "title": "Exams",
+            "text": "The Goethe-Zertifikat, and the state exams in German for 9th and 12th grade."
           }
         ]
       },
@@ -223,11 +235,15 @@
       },
       "mathematics": {
         "name": "Mathematics",
-        "level": "School level",
+        "level": "School level · Exams",
         "who": [
           {
             "title": "School students",
-            "text": "School-level Maths, from around ten years old. For students under 18 we keep a parent informed."
+            "text": "School-level maths, from around ten years old. For students under 18 we keep a parent informed."
+          },
+          {
+            "title": "Exams",
+            "text": "The state exams in 9th and 12th grade, and the SAT Math section."
           },
           {
             "title": "The real gap",
@@ -255,18 +271,23 @@
     "chapters": [
       {
         "title": "The mountains are the hard part.",
-        "text": "Learning is a climb, and we don't pretend otherwise. Every student reaches a steep stretch: a plateau, a hard exam, a language that won't click. That is where real progress is made."
+        "text": "Learning is a climb, and we don't pretend otherwise. Every student meets hardships on the way: a plateau, a hard exam, a language that won't click. That is where real progress is made."
       },
       {
-        "title": "The laurel is learning that never stops.",
-        "text": "Laurel crowned those who mastered something. For us it means learning that keeps going, for our students and for our teachers."
+        "title": "The sun is the effort that lifts you.",
+        "text": "It rises over the mountains a little higher with every lesson. Effort, yours and your teacher's together, is what turns a hard stretch into progress you can see."
       },
       {
-        "title": "The circle is our family.",
-        "text": "Teachers, students and parents, all on the same side. However steep the climb, you never make it alone."
+        "title": "The laurel is endless learning. The circle is our family.",
+        "text": "Laurel once crowned those who mastered something. For us it means learning never ends. Around it runs one unbroken line: teachers, students and parents on the same side. However steep the climb, you never make it alone."
       }
     ],
-    "motto_text": "Through hardships to the stars. It is our motto, and the promise behind every lesson.",
+    "motto_text": "Through hardships to the stars: our motto, and the promise behind every lesson. The hardships are real: a rule that won't stick, a failed test, a month without progress. So are the stars: the score you needed, a place at university, a conversation you can finally hold. On the way, we keep three promises.",
+    "promises": [
+      "**60 minutes**, one to one",
+      "Move a lesson with **12 hours'** notice",
+      "Change teacher **any time**"
+    ],
     "logo_title": "The Apricus logo"
   },
   "langs": {
@@ -279,15 +300,14 @@
   },
   "team": {
     "title": "The people who'll actually be teaching you.",
-    "lead": "Eight teachers and growing. Open a profile to see their background and qualifications.",
+    "lead": "Eight teachers and growing. Here are some of them, in their own words.",
     "list_label": "Teachers",
     "dialog_label": "Teacher",
-    "card_more": "Background and qualifications",
     "qual_title": "Qualifications",
     "qual_todo": "Qualifications to be added",
     "people": {
       "ET": {
-        "role": "Founder & Senior English teacher",
+        "role": "Founder and senior English teacher",
         "bio": "Founder. Thirteen years teaching English, from first words to IELTS.",
         "speaks": "Speaks Russian · English · Latvian",
         "quals": [
@@ -295,14 +315,16 @@
           "Thirteen years of teaching experience",
           "IELTS preparation"
         ],
-        "quote": "“I've been teaching for thirteen years. What I've learned is that progress doesn't come from method alone. It comes from paying attention. Knowing when a student is bored, when they're bluffing, when they're one explanation away from it clicking. Apricus is built so that kind of attention is the standard, not the exception.”"
+        "quote": "“I've been teaching for thirteen years. What I've learned is that progress doesn't come from method alone. It comes from paying attention. Knowing when a student is bored, when they're bluffing, when they're one explanation away from it clicking. Apricus is built so that kind of attention is the standard, not the exception.”",
+        "card_quote": "“Progress doesn't come from method alone. It comes from paying attention.”"
       },
       "JG": {
         "role": "English & Latvian teacher",
         "bio": "Teaches English and Latvian, and explains in Latvian, Russian or English.",
         "speaks": "Speaks Latvian · Russian · English",
         "quals": [],
-        "quote": "“In my lessons I always try to understand my students: how they are feeling, their way of thinking. I encourage students to believe in themselves no matter what. I touch the future. I teach.”"
+        "quote": "“In my lessons I always try to understand my students: how they are feeling, their way of thinking. I encourage students to believe in themselves no matter what. I touch the future. I teach.”",
+        "card_quote": "“I encourage students to believe in themselves no matter what. I touch the future. I teach.”"
       },
       "KA": {
         "role": "English teacher",
@@ -332,16 +354,16 @@
     "title": "Questions we're asked most.",
     "items": [
       {
-        "q": "How much do lessons cost, and how do I pay?",
+        "q": "How much do lessons cost, and when do I pay?",
         "a": [
-          "Most students take a monthly package: 8 lessons a month for €176, which is €22 a lesson. English for exams is €209.99 a month, Business English €259.99 a month, and the Semester Assistant for school students €259.99 a term. A single lesson is €25.",
+          "Most students take a monthly package: 8 lessons a month for €176, which is €22 a lesson. English for Exams is €209.99 a month, Business English €259.99 a month, and the Semester Assistant for school students €259.99 a term. A single lesson (One-Hour Teacher) is €25.",
           "You pay for your package in advance, at the start of each month or term."
         ]
       },
       {
         "q": "What does a lesson look like?",
         "a": [
-          "Every lesson is live, online and one to one: 60 minutes with your teacher on Zoom or Google Meet. Between lessons you practise on our platform with the AI speaking coach and your study materials."
+          "Every lesson is live, online and one to one: 60 minutes with your teacher on Zoom or Google Meet. Between lessons you work on homework and materials your teacher picks for you. An AI speaking coach for practice between lessons is coming soon."
         ]
       },
       {
@@ -353,19 +375,19 @@
       {
         "q": "What happens in the first lesson?",
         "a": [
-          "Your teacher finds your real level and learns what you are aiming for, and the lesson already teaches you something real. Afterwards you get a written plan: a target, a timeline and the cost."
+          "Your teacher finds your true level and what you're aiming for, and the lesson already teaches you something useful. Afterwards you get a written plan: a target, a timeline and the cost."
         ]
       },
       {
         "q": "Do you prepare for the Latvian state exams?",
         "a": [
-          "Yes, it is one of the things we do most. We prepare students for the centralised exams in English, Latvian and Mathematics, using past papers and the exact task types, so nothing on the day is new. The best results come from starting a year or two before the exam."
+          "Yes, it is one of the things we do most. We prepare for the 9th-grade exams and the 12th-grade centralised exams in English, Latvian, Mathematics, Russian and German, using past papers and the exact task types, so nothing on the day is new. The best results come from starting a year or two before the exam."
         ]
       },
       {
         "q": "Which exam do I need: IELTS, TOEFL or SAT?",
         "a": [
-          "IELTS and TOEFL prove your English for universities, visas and jobs abroad. The SAT is for admission to universities in the US. If you are not sure which one your goal needs, we work it out with you before you spend a month preparing for the wrong test."
+          "IELTS and TOEFL prove your English to universities, employers and immigration offices abroad, and each of them sets the test and score it accepts. The SAT is for admission to universities in the US, and we prepare for both parts: Reading and Writing, and Math. If you are not sure which test your goal needs, we work it out with you before you spend a month preparing for the wrong one."
         ]
       },
       {
@@ -383,7 +405,7 @@
       {
         "q": "I understand a lot but freeze when I have to speak. Can you help?",
         "a": [
-          "That's the most common problem we see. The AI speaking coach lets you practise out loud every day between lessons, and the Speaking Club, run in several languages, puts you in a real conversation with a small group, led by a teacher."
+          "That's the most common problem we see. One-to-one lessons give you far more speaking time than a group class, and the Speaking Club, run in several languages, puts you in a real conversation with a small group, led by a teacher. An AI speaking coach for daily practice out loud is coming soon."
         ]
       },
       {
@@ -424,7 +446,7 @@
       {
         "label": "Lessons",
         "title": "Learn every week and track your progress.",
-        "text": "Regular lessons with your teacher, plus Speaking Club and AI practice in between. Your progress is tracked, so you always see it."
+        "text": "Regular lessons with your teacher, plus the Speaking Club in between. Your progress is tracked, so you always see it."
       },
       {
         "label": "The hard part",
@@ -439,7 +461,7 @@
       {
         "label": "Your goal",
         "title": "Reach the goal you came for.",
-        "text": "An exam passed, a move abroad, a conversation you can finally hold."
+        "text": "The exam score you needed, a place at university, a move abroad, a conversation you can finally hold."
       }
     ]
   },
@@ -460,29 +482,34 @@
     "back": "Back",
     "continue": "Continue",
     "q_email": "And your email?",
-    "err_email": "That email doesn't look right.",
+    "err_email": "That email doesn't look right. Check it and try again.",
     "send": "Send application",
     "consent_a": "By sending, you agree that Apricus uses these details to process your application, as described in the",
     "consent_link": "privacy notice",
     "thanks_title": "Application received.",
-    "thanks_text": "We'll contact you on WhatsApp within a few hours, always within a day, to arrange your first lesson.",
+    "thanks_text": "We'll contact you within a day, usually within a few hours, to arrange your first lesson.",
     "preview_note": "Preview only: nothing was sent.",
     "prefer_write": "Prefer to write?"
   },
   "footer": {
-    "school_name": "Apricus Online School",
-    "about": "One-to-one online lessons in languages, exam preparation, Business English, Mathematics and Programming. Based in Riga, teaching worldwide.",
-    "school": "School",
-    "help": "Help",
-    "privacy": "Privacy",
-    "careers": "Careers",
-    "hiring": "Hiring teachers: Physics, Chemistry, Japanese",
-    "send_cv": "Send your CV",
+    "about": "One-to-one online lessons and exam preparation. Based in Riga, teaching worldwide.",
     "contact": "Contact",
-    "hours": "Mon–Sat, 09:00–21:00 (Riga)",
+    "hours_title": "Hours",
+    "hours_days": "Monday to Saturday",
+    "hours_time": "09:00–21:00, Riga time",
+    "open": "Open now",
+    "open_note": "We usually reply within a few hours.",
+    "closed": "Closed now",
+    "back_today": "Back today at 09:00.",
+    "back_tomorrow": "Back tomorrow at 09:00.",
+    "back_monday": "Back on Monday at 09:00.",
+    "your_time": "That's {from}–{to} your time.",
+    "careers": "Careers",
+    "hiring": "We're hiring physics, chemistry and Japanese teachers",
+    "send_cv": "Send your CV",
+    "privacy": "Privacy",
     "copyright": "© 2026 Apricus Online School",
-    "night_sky_credit": "Night sky: ESO/S. Brunier, CC BY 4.0",
-    "location": "Riga, Latvia · Teaching worldwide"
+    "night_sky_credit": "Night sky: ESO/S. Brunier, CC BY 4.0"
   },
   "privacy": {
     "meta_title": "Privacy notice | Apricus Online School",

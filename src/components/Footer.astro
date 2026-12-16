@@ -1,21 +1,53 @@
 ---
-import { useT, type Lang } from '../i18n';
+/* Footer (Elio's brief, 16 Dec 2026). The visitor has seen the whole page and the Apply section is just above, so the
+   footer doesn't sell or repeat the menu: it says who we are, how and when to reach a person (a live "open now" from
+   the time in Riga, and the hours in the visitor's own time when they are elsewhere), careers, and the legal line.
+   Four short columns on one grid; the legal row sits on the same grid so everything lines up. No programme list.
+   The name is text, never the logo. Behaviour: public/js/site.js "Footer". */
+import { LANGS, useT, type Lang } from '../i18n';
 import { CONTACT } from '../data/site';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { ICONS } from '../data/icons';
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
 const { t } = useT(lang);
 const home = `/${lang}/`;
 const cv = `mailto:${CONTACT.email}?subject=Teaching%20application`;
+const SOCIAL = [['whatsapp', 'WhatsApp', CONTACT.whatsappUrl], ['instagram', 'Instagram', CONTACT.instagram], ['facebook', 'Facebook', CONTACT.facebook], ['tiktok', 'TikTok', CONTACT.tiktok]].filter(([, , href]) => href);
+const LANG_NAME: Record<Lang, string> = { en: 'English', ru: 'Русский', lv: 'Latviešu' };
 ---
 <footer class="foot">
   <div class="wrap">
-    <div class="cols">
-      <div class="about"><a class="brand" href={home}><img src="/images/apricus-logo-160.jpg" alt="" width="40" height="40">{t('footer.school_name')}</a><p>{t('footer.about')}</p></div>
-      <div><h4>{t('footer.school')}</h4><ul><li><a href={`${home}#programmes`}>{t('nav.programmes')}</a></li><li><a href={`${home}#about`}>{t('nav.about')}</a></li><li><a href={`${home}#team`}>{t('nav.team')}</a></li></ul></div>
-      <div><h4>{t('footer.help')}</h4><ul><li><a href={`${home}#faq`}>{t('nav.faq')}</a></li><li><a href={`${home}#book`}>{t('nav.apply')}</a></li><li><a href={`${home}privacy/`}>{t('footer.privacy')}</a></li></ul></div>
-      <div><h4>{t('footer.careers')}</h4><ul><li>{t('footer.hiring')}</li><li><a href={cv}>{t('footer.send_cv')}</a></li></ul></div>
-      <div><h4>{t('footer.contact')}</h4><ul><li><a href={CONTACT.whatsappUrl}>WhatsApp {CONTACT.whatsapp}</a></li><li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li><li><a href={CONTACT.instagram}>Instagram</a></li><li><a href={CONTACT.facebook}>Facebook</a></li><li>{t('footer.hours')}</li></ul></div>
+    <div class="foot-grid">
+      <div>
+        <a class="foot-name" href={home}>Apricus</a>
+        <p>{t('footer.about')}</p>
+      </div>
+      <div>
+        <h2>{t('footer.contact')}</h2>
+        <ul class="foot-list">
+          <li><a href={CONTACT.whatsappUrl}>{CONTACT.whatsapp}</a></li>
+          <li><a class="foot-mail" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        </ul>
+        <ul class="foot-social">{SOCIAL.map(([key, name, href]) => <li><a href={href} aria-label={name} title={name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[key]} /></svg></a></li>)}</ul>
+      </div>
+      <div>
+        <h2>{t('footer.hours_title')}</h2>
+        <p>{t('footer.hours_days')}<br>{t('footer.hours_time')}</p>
+        <p class="foot-status" hidden data-open={t('footer.open')} data-closed={t('footer.closed')} data-open-note={t('footer.open_note')} data-today={t('footer.back_today')} data-tomorrow={t('footer.back_tomorrow')} data-monday={t('footer.back_monday')} data-yours={t('footer.your_time')}><i class="foot-dot"></i><b></b></p>
+        <p class="foot-note" hidden></p>
+        <p class="foot-note foot-local" hidden></p>
+      </div>
+      <div>
+        <h2>{t('footer.careers')}</h2>
+        <p>{t('footer.hiring')}.</p>
+        <ul class="foot-list"><li><a href={cv}>{t('footer.send_cv')}</a></li></ul>
+      </div>
     </div>
-    <div class="legal"><span>{t('footer.copyright')}</span><span>{t('footer.night_sky_credit')}</span><span>{t('footer.location')}</span></div>
+    <div class="foot-legal">
+      <span>{t('footer.copyright')}</span>
+      <span><a href={`${home}privacy/`}>{t('footer.privacy')}</a></span>
+      <nav class="foot-langs" aria-label={t('nav.language')}>{LANGS.map(l => <a href={`/${l}/${path}`} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{LANG_NAME[l]}</a>)}</nav>
+      <span>{t('footer.night_sky_credit')}</span>
+    </div>
   </div>
 </footer>

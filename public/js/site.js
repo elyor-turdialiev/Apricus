@@ -186,15 +186,39 @@
   }
 
 
-  /* Team: a click on a teacher opens their introduction in the pop-up */
+  /* Team: one teacher stands open at a time (wider, on cream, with their own words). On a laptop, pointing at
+     another teacher opens theirs after a short pause (so sweeping across the row doesn't flicker), and so does
+     tabbing to them; a tap on a closed card opens it first. A click on the open card opens the full profile.
+     Phones show a plain grid, where a tap opens the profile straight away. */
   document.querySelectorAll('.team-grid').forEach(grid => {
     const dlg = grid.parentElement.querySelector('.pdlg'), body = dlg && dlg.querySelector('.pd-body');
     if (!dlg) return;
+    const cards = [...grid.querySelectorAll('.tcard')], wide = matchMedia('(min-width: 1001px)');
+    const open = c => cards.forEach(x => x.classList.toggle('on', x === c));
+    // every name gets the height of the longest one, so the languages under them all start on the same line
+    const names = cards.map(c => c.querySelector('.tc-rest .tc-n')).filter(Boolean);
+    const even = () => {
+      names.forEach(n => { n.style.minHeight = ''; });
+      const h = Math.max(...names.map(n => n.offsetHeight));
+      names.forEach(n => { n.style.minHeight = h + 'px'; });
+    };
+    even(); addEventListener('resize', even);
+    if (document.fonts) document.fonts.ready.then(even);
+    let wait = 0;
+    cards.forEach(c => {
+      c.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse' || !wide.matches) return;
+        clearTimeout(wait); wait = setTimeout(() => open(c), 90);
+      });
+      c.addEventListener('pointerleave', () => clearTimeout(wait));
+      c.addEventListener('focus', () => { if (wide.matches) open(c); });
+    });
     dlg.querySelector('.pd-x').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     // names under the sunrise open the same pop-up, and lift their sun on hover
     grid.addEventListener('click', e => {
       const hit = e.target.closest('.tcard, .tname'); if (!hit) return;
+      if (hit.classList.contains('tcard') && wide.matches && !hit.classList.contains('on')) { clearTimeout(wait); open(hit); return; }
       const c = hit.classList.contains('tcard') ? hit : grid.querySelector(`.tcard[data-t="${hit.dataset.t}"]`);
       body.innerHTML = c.querySelector('template.det').innerHTML;
       dlg.setAttribute('aria-label', c.dataset.name);
@@ -300,7 +324,7 @@
     function loop(t){
       if (!visible){ raf = 0; last = 0; return; }
       const dt = last ? Math.min(64, t - last) : 16; last = t;
-      p += (target - p) * (1 - Math.exp(-dt / 520));      // a calm glide, so the sunrise never jumps
+      p += (target - p) * (1 - Math.exp(-dt / 380));      // a calm glide, so the sunrise never jumps
       shown = Math.min(1, shown + 0.03); draw(t); raf = requestAnimationFrame(loop);
     }
 
@@ -339,42 +363,103 @@
     scrollStep(); draw(0);
   });
 
-  /* About logo: the text tells what each part of the logo means, one chapter at a time, and the logo beside it
-     is drawn while you scroll. f counts chapters: 0 when the first chapter's top reaches the reading line, 1 for the
-     second, and so on. Sun (sunlight) -> mountains (hardships) -> laurel (learning) -> circle (family) -> the name.
-     A damped follower keeps the drawing smooth however fast you scroll. Reduced motion or no JS: the logo is whole. */
+  /* About logo: the text tells the story of the logo one chapter at a time, and the logo beside it assembles itself
+     in the same order, every part fading in as it moves: first the name, its letters gathering into place (apricus:
+     sunlit); then the mountains rise from the horizon (hardships); then the sun climbs from behind them, its glow
+     swelling and its rays fanning out as it goes up (effort); then the laurel grows up both branches and the circle's
+     two halves meet over the sun (learning that never ends, and the family around it); the motto closes the story
+     on the finished logo. Each step starts before the last one ends, so it reads as one movement. f counts chapters:
+     0 when the middle of the first chapter reaches the reading line, 1 for the second, and so on (the line is the
+     middle of the screen; on phones, the middle of the space under the logo), so each part arrives while its own
+     chapter is being read. The logo is src/components/about-logo.svg, built by tools/logo/build.mjs. A damped
+     follower keeps it smooth however fast you scroll. Reduced motion or no JS: the logo is whole, the glow hidden. */
   document.querySelectorAll('.about2').forEach(sec => {
-    const svg = sec.querySelector('.ae'); if (!svg) return;
+    const svg = sec.querySelector('.ae'); if (!svg || !svg.dataset.sun) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const chs = [...sec.querySelectorAll('.ab-ch')];
-    const rayMask = svg.querySelector('.ae-raymask'), mtn = svg.querySelector('.ae-mtn'), word = svg.querySelector('.ae-word');
-    const laurel = [...svg.querySelectorAll('.ae-lm')], ring = [...svg.querySelectorAll('.ae-rm')];
-    sec.classList.add('js');
-    // lines are drawn by sliding a dash the length of the whole path; lengths are measured, not assumed
-    [...laurel, ...ring].forEach(p => { p._L = p.getTotalLength() || 1; p.style.strokeDasharray = `${p._L} ${p._L}`; });
-    const drawLine = (p, t) => { p.style.strokeDashoffset = (p._L * (1 - t)).toFixed(2); p.style.visibility = t > 0.002 ? 'visible' : 'hidden'; };
-    const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ease = x => 1 - Math.pow(1 - cl(x), 3), seg = (v, a, b) => cl((v - a) / (b - a));
-    let f = -1, target = -1, raf = 0, last = 0;
-    const measure = () => {
-      const line = innerHeight * (innerWidth < 901 ? 0.72 : 0.5);
-      const t0 = chs[0].getBoundingClientRect().top, tn = chs[chs.length - 1].getBoundingClientRect().top;
-      target = (line - t0) / (((tn - t0) / (chs.length - 1)) || 1);
+    const chs = [...sec.querySelectorAll('.ab-ch')], all = s => [...svg.querySelectorAll(s)];
+    const num = k => svg.dataset[k].split(' ').map(Number);
+    const [sx, sy, r0] = num('sun'), [rcx, rcy] = num('ring'), [px, py] = num('pivot'), rise = +svg.dataset.rise;
+    const glow = svg.querySelector('.ae-glow'), sun = svg.querySelector('.ae-rays'), mtn = svg.querySelector('.ae-mtn'), laurel = svg.querySelector('.ae-laurel');
+    const wedges = all('.ae-wf'), ringG = svg.querySelector('.ae-rings'), ring = all('.ae-ring'), letters = all('.ae-ch');
+    // each ray grows outward from its inner end, along its own direction: the middle ray first, then pairs outward
+    const rays = all('.ae-ray').map(p => {
+      const a = +p.dataset.a, t = a * Math.PI / 180, ux = Math.cos(t), uy = Math.sin(t);
+      return { p, ux, uy, x: sx + r0 * ux, y: sy + r0 * uy, o: Math.abs(Math.round((a + 90) / 11.45)) };
+    });
+    const outer = Math.max(...rays.map(r => r.o)) || 1;
+    const stretch = (r, s) => {
+      const k = s - 1, a = 1 + k * r.ux * r.ux, b = k * r.ux * r.uy, d = 1 + k * r.uy * r.uy;
+      return `matrix(${a.toFixed(4)} ${b.toFixed(4)} ${b.toFixed(4)} ${d.toFixed(4)} ${(r.x - a * r.x - b * r.y).toFixed(2)} ${(r.y - b * r.x - d * r.y).toFixed(2)})`;
     };
+    const around = (x, y, s) => `translate(${(x * (1 - s)).toFixed(2)} ${(y * (1 - s)).toFixed(2)}) scale(${s.toFixed(4)})`;
+    // the laurel is uncovered by a fan that opens from straight down, around the circle's centre; its edge is a
+    // gradient of five steps, so the leaves fade in as the fan reaches them instead of being cut in
+    const vb = svg.viewBox.baseVal, R = 2 * Math.hypot(vb.width, vb.height), full = wedges[0].getAttribute('d'), FEATHER = 18;
+    const fan = deg => {
+      if (deg <= 0) return 'M0 0Z';
+      const pts = [], n = Math.max(2, Math.ceil(deg / 6));
+      for (let i = 0; i <= n; i++) { const t = (90 - deg + 2 * deg * i / n) * Math.PI / 180; pts.push(`${(rcx + R * Math.cos(t)).toFixed(1)} ${(rcy + R * Math.sin(t)).toFixed(1)}`); }
+      return `M${rcx} ${rcy}L${pts.join('L')}Z`;
+    };
+    sec.classList.add('js');
+    ring.forEach(p => { p._L = p.getTotalLength() || 1; p.style.strokeDasharray = `${p._L} ${p._L}`; });
+    const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, seg = (v, a, b) => cl((v - a) / (b - a));
+    const out3 = x => 1 - Math.pow(1 - cl(x), 3), sine = x => 0.5 - Math.cos(Math.PI * cl(x)) / 2;
+    const op = (el, v) => el.setAttribute('opacity', v >= 0.999 ? '1' : v.toFixed(3));
+    let f = -1.4, target = -1.4, raf = 0, prevT = 0;
+    const fig = sec.querySelector('.ab-fig');
+    const measure = () => {
+      const line = innerWidth < 901 ? (64 + fig.offsetHeight + innerHeight) / 2 : innerHeight * 0.5;
+      const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+      const m0 = mid(chs[0]), mn = mid(chs[chs.length - 1]);
+      target = Math.max(-1.4, Math.min(5, (line - m0) / (((mn - m0) / (chs.length - 1)) || 1)));
+    };
+    // the letters gather in from slightly apart, towards the middle of the name
+    const wordBox = svg.querySelector('.ae-word').getBBox(), wordMid = wordBox.x + wordBox.width / 2;
+    letters.forEach(ch => { const b = ch.getBBox(); ch._dx = (b.x + b.width / 2 - wordMid) * 0.22; });
+    const SUNUP = 230;   // how far below its place the sun starts, hidden behind the mountains
     const apply = () => {
-      rayMask.setAttribute('r', (110 + 150 * ease(seg(f, -0.3, 0.75))).toFixed(1));          // the sun's rays: sunlight
-      rayMask.style.visibility = f > -0.3 ? 'visible' : 'hidden';
-      const m = ease(seg(f, 0.75, 1.5)); mtn.style.transform = `translateY(${((1 - m) * 300).toFixed(1)}px)`;   // the mountain: hardships
-      const l = seg(f, 1.7, 2.65); laurel.forEach(p => drawLine(p, l));                        // the laurel: learning
-      const r = ease(seg(f, 2.75, 3.5)); ring.forEach(p => drawLine(p, r));                    // the circle: family
-      const w = ease(seg(f, 3.55, 4.05)); word.style.opacity = w.toFixed(3); word.style.transform = `translateY(${((1 - w) * 24).toFixed(1)}px)`;
-      const k = Math.max(0, Math.min(chs.length - 1, Math.floor(f + 0.35)));
-      chs.forEach((c, j) => c.classList.toggle('on', j === k));
+      // 1. the name comes first: each letter fades up and gathers into place, one after another
+      const w = seg(f, -0.95, 0.3);
+      letters.forEach((ch, j) => {
+        const st = j / letters.length * 0.45, v = seg(w, st, st + 0.55), e = out3(v);
+        ch.setAttribute('transform', `translate(${((1 - e) * ch._dx).toFixed(2)} ${((1 - e) * 24).toFixed(2)})`);
+        op(ch, sine(v));
+      });
+      // 2. hardships: the mountains rise from behind the horizon, fading up out of the haze
+      const m = seg(f, 0.4, 1.4);
+      mtn.setAttribute('transform', `translate(0 ${((1 - out3(m)) * rise).toFixed(2)})`);
+      op(mtn, sine(Math.min(1, m * 1.5)));
+      // 3. effort: the sun climbs from behind the mountains; its warm glow swells first, its rays fan out from the
+      //    middle as it goes up, and the glow fades once the sun is in its place
+      const u = seg(f, 1.3, 2.45), up = (1 - out3(u)) * SUNUP;
+      const gIn = sine(seg(f, 1.05, 2.0)), gOut = sine(seg(f, 2.5, 3.35));
+      op(glow, 0.9 * gIn * (1 - gOut));
+      glow.setAttribute('transform', `translate(0 ${up.toFixed(2)}) ${around(sx, sy, 0.6 + 0.4 * gIn + 0.12 * gOut)}`);
+      sun.setAttribute('transform', `translate(0 ${up.toFixed(2)}) rotate(${(-10 * (1 - sine(u))).toFixed(3)} ${sx} ${sy})`);
+      rays.forEach(r => {
+        const st = (r.o / outer) * 0.5, v = seg(u, st, st + 0.5);
+        r.p.setAttribute('transform', stretch(r, Math.max(0.001, out3(v))));
+        op(r.p, sine(Math.min(1, v * 1.6)));
+      });
+      // 4. learning that never ends: the laurel grows up both branches, the leaves fading in as the fan reaches them
+      const l = seg(f, 2.35, 3.1), deg = sine(l) * (104 + FEATHER);
+      if (l >= 1) wedges.forEach(wd => wd.setAttribute('d', full));
+      else wedges.forEach((wd, i) => wd.setAttribute('d', fan(deg - i * FEATHER / (wedges.length - 1))));   // the faintest step reaches furthest
+      laurel.setAttribute('transform', l >= 1 ? '' : around(px, py, 0.95 + 0.05 * out3(l)));
+      //    and the family around it: the circle's two halves reach round and meet over the sun, one unbroken line
+      const c = seg(f, 2.8, 3.6);
+      ring.forEach(q => { q.style.strokeDashoffset = (q._L * (1 - sine(c))).toFixed(2); q.style.visibility = c > 0.002 ? 'visible' : 'hidden'; });
+      op(ringG, 0.35 + 0.65 * sine(Math.min(1, c * 1.4)));
+      // 5. the motto closes the story on the finished logo
+      const k = Math.max(0, Math.min(chs.length - 1, Math.round(f)));
+      chs.forEach((el, j) => { el.classList.toggle('on', j === k); el.classList.toggle('past', j < k); });
     };
     const tick = now => {
-      const dt = last ? Math.min(64, now - last) : 16; last = now;
-      f += (target - f) * (1 - Math.exp(-dt / 220));
+      const dt = prevT ? Math.min(64, now - prevT) : 16; prevT = now;
+      f += (target - f) * (1 - Math.exp(-dt / 340));
       apply();
-      if (Math.abs(target - f) > 0.001) raf = requestAnimationFrame(tick); else { f = target; apply(); raf = 0; last = 0; }
+      if (Math.abs(target - f) > 0.0006) raf = requestAnimationFrame(tick); else { f = target; apply(); raf = 0; prevT = 0; }
     };
     const wake = () => { measure(); if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
@@ -544,9 +629,48 @@
     pick(0);
   });
 
-  /* One-page nav: highlight the section you are reading */
+  /* Footer: a live "open now" from the time in Riga (lessons Monday to Saturday, 09:00 to 21:00), when we're back if
+     closed, and the hours in the visitor's own time when they are elsewhere. Without JS the hours stay as plain text. */
+  document.querySelectorAll('.foot-status').forEach(st => {
+    const d = st.dataset, dot = st.querySelector('.foot-dot'), state = st.querySelector('b');
+    const [note, local] = st.parentElement.querySelectorAll('.foot-note');
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const wall = tz => {
+      const o = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
+      const h = +o.hour % 24;
+      return { abs: Date.UTC(+o.year, +o.month - 1, +o.day, h, +o.minute) / 60000, day: DAYS.indexOf(o.weekday), min: h * 60 + +o.minute };
+    };
+    const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+    const tick = () => {
+      const r = wall('Europe/Riga');
+      let diff = 0;
+      try { diff = wall(Intl.DateTimeFormat().resolvedOptions().timeZone).abs - r.abs; } catch (e) { /* unknown zone: Riga time only */ }
+      const open = r.day <= 5 && r.min >= 540 && r.min < 1260;
+      dot.classList.toggle('open', open);
+      state.textContent = open ? d.open : d.closed;
+      note.textContent = open ? d.openNote : (r.day <= 5 && r.min < 540) ? d.today : ((r.day === 5 && r.min >= 1260) || r.day === 6) ? d.monday : d.tomorrow;
+      local.textContent = d.yours.replace('{from}', hhmm(540 + diff)).replace('{to}', hhmm(1260 + diff));
+      local.hidden = !diff;
+    };
+    tick(); setInterval(tick, 60000);
+    st.hidden = note.hidden = false;
+  });
+
+  /* One-page nav: mark the section you are reading. A fine line glides under its name in the header (transform only)
+     and fades away above the first section; the first time it appears it starts in place rather than sliding in. */
   const navLinks = [...document.querySelectorAll('.top .nav a, .top .menu a')];
+  const navBar = document.querySelector('.top .nav'), navLine = navBar && navBar.querySelector('.nav-line');
   const target = a => (a.getAttribute('href') || '').split(/[#/]/).pop();
+  let lineAt = null;
+  const placeLine = () => {
+    if (!navLine) return;
+    const a = navBar.querySelector('a[aria-current]');
+    if (!a || !a.offsetWidth) { navLine.style.opacity = '0'; lineAt = null; return; }
+    const pad = parseFloat(getComputedStyle(a).paddingLeft) || 0, tf = `translateX(${a.offsetLeft + pad}px) scaleX(${(a.offsetWidth - pad * 2) / 100})`;
+    if (!lineAt) { navLine.style.transition = 'opacity .35s'; navLine.style.transform = tf; navLine.offsetWidth; navLine.style.transition = ''; }
+    else navLine.style.transform = tf;
+    navLine.style.opacity = '1'; lineAt = a;
+  };
   const spy = () => {
     const ids = [...new Set(navLinks.map(target))];
     let cur = '';
@@ -554,9 +678,12 @@
       if (sec.offsetParent && sec.getBoundingClientRect().top < innerHeight * 0.4) cur = id;
     }));
     navLinks.forEach(a => target(a) === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    placeLine();
   };
   if (navLinks.length && document.querySelector('section#programmes, section[id^="programmes--"]')) {
     addEventListener('scroll', spy, { passive: true });
+    addEventListener('resize', () => { lineAt = null; placeLine(); });
+    if (document.fonts) document.fonts.ready.then(() => { lineAt = null; placeLine(); });
     const prevS = window.apricusRefresh;
     window.apricusRefresh = () => { spy(); if (prevS) prevS(); };
     spy();

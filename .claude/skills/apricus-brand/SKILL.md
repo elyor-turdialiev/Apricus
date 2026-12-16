@@ -12,6 +12,8 @@ Apricus Online School: one-to-one online tutoring, based in Riga, Latvia. Owner 
 - 13 years teaching · 600+ students taught · 8+ teachers
 - Languages: English, Latvian, Russian, Spanish, German, Portuguese; also Mathematics and Programming & IT; Business English is its own programme. French is taught but not yet on the site: ask before adding it.
 - Exams: **Latvian state (centralised) exams first**, then SAT, IELTS, TOEFL. Best results when students start a year or two ahead.
+  - Latvian state exams (Elio, 16 Dec 2026): both the 9th-grade exams and the 12th-grade centralised exams, in English, Latvian, Mathematics, and Russian or German.
+  - International: IELTS and TOEFL; the SAT, both parts (Reading and Writing, and Math); and German exams such as the Goethe-Zertifikat.
 - Products and prices:
 
 | Product | Price |
@@ -25,6 +27,7 @@ Apricus Online School: one-to-one online tutoring, based in Riga, Latvia. Owner 
 
 - Lessons: 60 minutes, live, one-to-one, Zoom or Google Meet. Hours Mon–Sat 09:00–21:00 Riga time. Move a lesson with 12 hours' notice. Students can change teacher any time.
 - Platform: AI speaking coach (practise out loud between lessons, get feedback), personalised plans (timetable, preferences, and for children their character, strengths and weaknesses), up-to-date materials.
+  - **The AI speaking coach is not available yet** (Elio, 16 Dec 2026): describe it as coming soon, never as something students use today, until he says it is live.
 - Contact: WhatsApp +371 28491663 · apricus.edu.service@gmail.com · Instagram apricus_service · Facebook apricuservice
 
 ## Never
@@ -35,7 +38,7 @@ Apricus Online School: one-to-one online tutoring, based in Riga, Latvia. Owner 
 
 ## The logo
 
-Use Elio's own logo: `images/logo/` (layers: ring, rays, mountain, laurel, word) and `images/logo/source/apricus-logo-original.jpg`. The only approved change: the APRICUS wordmark sits **under the laurel wreath**. Prefer a vector original if Elio supplies one.
+Use the final logo kit in `brand/logo/` (approved 15 Dec 2026; its README says which file goes where). It is Elio's own logo, traced and refined: thinner ring, sharper peaks, symmetric laurel, even sun rays, and the name **"Apricus"** between the mountains and the laurel, in Funnel Display Bold. On the website the logo appears only in About, with the name in it; the header and footer show the name as text (Elio's choice). The no-word symbol is for outside places only (profile pictures, app icons). Elio rejected moving the name under the laurel and rejected other typefaces. The original is `public/images/logo/source/apricus-logo-original.jpg`.
 
 Its symbols carry the story, and copy and motion should keep their meaning:
 
@@ -61,11 +64,11 @@ Concise, direct, warm, specific. Plain verbs, sentence case, active voice. Name 
 
 ## The sales funnel (page order and why)
 
-1. Hero: the promise. "Learn one-to-one, with a teacher who knows your goal."
-2. Why Apricus: six reasons (teacher, AI coach, plan, exams, materials, Speaking Club).
+1. Hero: the promise. "On exam day, nothing will catch you off guard." (RU «На экзамене ничто не застанет вас врасплох.», LV "Eksāmenā nekas jūs nepārsteigs."). Elio chose it on 16 Dec 2026 from three exam-led drafts, replacing "Learn one-to-one, with a teacher who knows your goal." It speaks to the fear before an exam and matches the method (past papers, real task types). The line under it names the exams: Latvian state exams, IELTS, TOEFL, SAT.
+2. Why Apricus: six reasons, in this order (16 Dec 2026): teacher, exams, plan, materials, Speaking Club, AI coach. Exams come second because they are the main reason people come; the AI coach goes last while it is still "coming soon".
 3. Programmes: the offer, with details and prices in place.
 4. Stories: proof.
-5. About: the story and the logo's meaning.
+5. About: the story and the logo's meaning. It ends on the motto, a short paragraph (the hardships and the stars are both real), and three promises kept in every lesson: 60 minutes one to one, move a lesson with 12 hours' notice, change teacher any time. Not the 13 years / 600+ / 8+ stats: those stay in the hero only, never repeated (Elio, 16 Dec 2026).
 6. Team: the people, with statements and qualifications.
 7. FAQ: objections, most asked first (cost and payment, lesson format, timetable, first lesson, Latvian exams...).
 8. How it works: seven steps, application to goal.

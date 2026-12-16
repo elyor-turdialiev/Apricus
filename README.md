@@ -33,11 +33,12 @@ The page shows them as soon as the file exists; until then the hero shows a sunr
 2. **Why Apricus**: a real sunrise drawn as you scroll, six reasons.
 3. **Programmes**: nine programmes on a mountain chain; each opens its ways to take it, prices and an Apply button.
 4. **Stories**: student testimonials, unedited.
-5. **About**: Elio's logo drawn piece by piece, with what each part means.
-6. **Team**: teacher cards with statements and qualifications.
+5. **About**: the story of the name and the logo, chapter by chapter (the name, the mountains, the sun, the laurel and circle, the motto), while the logo assembles beside it in the same order. The only place the site shows the logo.
+6. **Team**: a row of teachers (name and languages); pointing at one opens their statement and qualifications, a click opens the full profile.
 7. **FAQ**: most asked first.
 8. **How it works**: seven steps from sunrise to the night sky.
 9. **Apply**: three short questions, plus WhatsApp.
+10. **Footer**: who we are, contact, hours with a live "open now" (and the hours in the visitor's own time when abroad), careers, then privacy, languages and the photo credit, all on one grid.
 
 ## Deploys
 
@@ -53,6 +54,7 @@ The page shows them as soon as the file exists; until then the hero shows a sunr
 | `sunlight.webp` | sunlight texture over the sunrise | made for this site |
 | `mountain-chain.webp` | snowy mountain chain (Programmes, How it works) | WordPress Photo Directory, CC0 |
 | `night-sky.webp` | the Milky Way (How it works) | ESO/S. Brunier, CC BY 4.0 (credited in the footer, as the licence requires) |
+| `src/data/icons.ts` | WhatsApp, Instagram, Facebook and TikTok symbols (footer) | Simple Icons 16.41.0, CC0; the brands' own guidelines apply: link only to our accounts, never alter the shapes |
 | `images/logo/*`, `apricus-logo-160.jpg` | Apricus's own logo | Apricus |
 | Fonts: Funnel Display, Host Grotesk, Onest | self-hosted via Fontsource | SIL Open Font License |
 
@@ -76,7 +78,7 @@ The page shows them as soon as the file exists; until then the hero shows a sunr
 - Smaller mountain and night-sky images for phones and laptops (srcset).
 - The Why section sits centred on phones instead of leaving the lower half empty.
 
-**Logo:** three refined vector versions shown to Elio (Classic crest, Sunrise seal, Modern line); waiting for his pick. Then: header mark, favicon, About drawing, share images.
+**Logo:** final kit in `brand/logo/` (Elio's logo, refined, with "Apricus" in Funnel Display; built by `node tools/logo/build.mjs`). On the site it appears only in About; header and footer show the name as text. Open: browser-tab icon (needs Elio's choice), share images.
 
 **Waiting:** Netlify site and GitHub connection (Elio's steps).
 
@@ -94,3 +96,5 @@ The page shows them as soon as the file exists; until then the hero shows a sunr
 4. Where apricusonline.com is registered, and access to the Vercel project that serves it today.
 5. Approval of the drafted privacy notice: the school's legal name (and registration number, if any) and how long to keep applications (draft says 12 months).
 6. Whether to add French.
+7. The TikTok profile link (put it in `CONTACT.tiktok` in `src/data/site.ts`; the footer icon appears once it is set).
+8. Confirmation that the students in the hero photo (the classroom, `public/images/hero.webp`) agreed to appear on the site. Until then, keep it off production.

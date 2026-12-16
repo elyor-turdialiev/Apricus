@@ -4,6 +4,7 @@
 import { useT, type Lang } from '../i18n';
 import { PROGRAMMES, PLAN_KEYS } from '../data/programmes';
 import { CONTACT } from '../data/site';
+import { ICONS } from '../data/icons';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const { t } = useT(lang);
@@ -47,6 +48,6 @@ const items = [
       </div>
     </form>
     <div class="card thanks" data-ref="bookThanks" hidden><div class="tick" aria-hidden="true">✓</div><h3>{t('apply.thanks_title')}</h3><p>{t('apply.thanks_text')}</p><p class="small" data-ref="previewNote" hidden>{t('apply.preview_note')}</p></div>
-    <p class="small flow-alt">{t('apply.prefer_write')} <a href={CONTACT.whatsappUrl}>WhatsApp {CONTACT.whatsapp}</a></p>
+    <p class="small flow-alt"><a class="flow-wa" href={CONTACT.whatsappUrl} aria-label={`${t('apply.prefer_write')} WhatsApp`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS.whatsapp} /></svg><span>{t('apply.prefer_write')}</span></a></p>
   </div>
 </section>

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Apricus Online School | Individuālas tiešsaistes nodarbības valodās, matemātikā un programmēšanā",
-    "description": "Trīspadsmit gadu mācīšanas pieredze vienā skolā. Individuālas tiešsaistes nodarbības 9 programmās."
+    "title": "Apricus Online School | Individuālas nodarbības: eksāmeni 9. un 12. klasē, IELTS, TOEFL, SAT",
+    "description": "Individuālas tiešsaistes nodarbības no Rīgas skolas ar 13 gadu pieredzi: sagatavošana eksāmeniem 9. un 12. klasē, IELTS, TOEFL un SAT, kā arī valodas, matemātika un programmēšana."
   },
   "nav": {
     "programmes": "Programmas",
@@ -15,16 +15,16 @@
     "language": "Valoda"
   },
   "facts": {
-    "years": "13 gadi",
-    "teaching": "pasniegšanā",
+    "years": "13 gadu",
+    "teaching": "pieredze",
     "students": "skolēnu",
-    "teachers": "pasniedzēji"
+    "teachers": "skolotāji"
   },
   "hero": {
-    "title": "Mācieties individuāli ar skolotāju, kurš zina jūsu mērķi.",
-    "lead": "Angļu, latviešu, krievu, spāņu, vācu, portugāļu valoda, matemātika un programmēšana. Tiešsaistes nodarbības, runāšanas prakse ar MI starp tām un plāns, veidots pēc jūsu termiņa.",
+    "title": "Eksāmenā nekas jūs nepārsteigs.",
+    "lead": "Sagatavošana eksāmeniem 9. un 12. klasē, IELTS, TOEFL un SAT. Angļu, latviešu, krievu, spāņu, vācu, portugāļu valoda, matemātika un programmēšana. Individuālas tiešsaistes nodarbības un plāns, kas pielāgots jūsu termiņam.",
     "see_programmes": "Skatīt programmas",
-    "photo_alt": "Pasniedzējs blakus skolēnam, kurš raksta pie galda"
+    "photo_alt": "Elyor auditorijā, kas pilna ar studentiem"
   },
   "why": {
     "title_a": "Viss",
@@ -37,19 +37,14 @@
         "text": "Kvalificēti, pieredzējuši skolotāji strādā ar jums individuāli. Vairāk nekā 600 skolēnu — no pirmajiem vārdiem līdz nokārtotiem eksāmeniem un jaunam darbam."
       },
       {
-        "tab": "MI treneris",
-        "title": "MI runāšanas treneris",
-        "text": "Runājiet starp nodarbībām: MI treneris jūs klausās un uzreiz sniedz atgriezenisko saiti tieši mūsu platformā."
+        "tab": "Eksāmeni",
+        "title": "Gatavošanās eksāmeniem",
+        "text": "Eksāmeni 9. un 12. klasē, IELTS, TOEFL, SAT un Goethe-Zertifikat. Trenējamies ar iepriekšējo gadu darbiem un īstajiem uzdevumu veidiem, lai eksāmenā nekas nebūtu jauns. Labākie rezultāti ir, ja sākat gadu vai divus iepriekš."
       },
       {
         "tab": "Jūsu plāns",
         "title": "Personalizēts plāns",
         "text": "Pielāgots jūsu grafikam un tam, kā jums ērtāk mācīties. Bērniem ņemam vērā arī raksturu, stiprās un vājās puses."
-      },
-      {
-        "tab": "Eksāmeni",
-        "title": "Eksāmenu meistarība",
-        "text": "Latvijas centralizētie eksāmeni, SAT, IELTS un TOEFL. Centralizētajiem eksāmeniem esam sagatavojuši jau daudzus skolēnus. Sāciet gadu vai divus iepriekš, un sagatavošanās būs pamatīga."
       },
       {
         "tab": "Materiāli",
@@ -58,8 +53,13 @@
       },
       {
         "tab": "Sarunu klubs",
-        "title": "Dzīvais sarunu klubs",
-        "text": "Sarunu prakse nelielās grupās vairākās valodās, papildus individuālajām nodarbībām."
+        "title": "Sarunu klubs",
+        "text": "Sarunu prakse nelielās grupās vairākās valodās skolotāja vadībā, papildus individuālajām nodarbībām."
+      },
+      {
+        "tab": "MI treneris",
+        "title": "MI runāšanas treneris",
+        "text": "Drīzumā. Starp nodarbībām varēsiet trenēties runāt skaļi, un MI treneris jūs klausīsies un uzreiz sniegs atgriezenisko saiti."
       }
     ]
   },
@@ -107,15 +107,15 @@
         "who": [
           {
             "title": "Skolēni",
-            "text": "Aptuveni no desmit gadiem, vecāki vienmēr informēti."
+            "text": "Aptuveni no desmit gadiem, vecāki vienmēr informēti, līdz pat eksāmeniem 9. un 12. klasē."
           },
           {
             "title": "Eksāmenu kārtotāji",
-            "text": "IELTS un TOEFL, plāns atpakaļ no jūsu eksāmena datuma."
+            "text": "IELTS, TOEFL un SAT lasīšanas un rakstīšanas daļa: plānu veidojam, sākot no jūsu eksāmena datuma."
           },
           {
             "title": "Pieaugušie",
-            "text": "Saruna vai angļu valoda darbam vai pārcelšanās dēļ."
+            "text": "Sarunvaloda vai angļu valoda darbam un dzīvei citā valstī."
           },
           {
             "title": "Sarunu klubs",
@@ -129,15 +129,15 @@
         "who": [
           {
             "title": "Profesionāļi",
-            "text": "Tiem, kam angļu valoda vajadzīga darbā, nevis sertifikātā."
+            "text": "Tiem, kam angļu valoda vajadzīga darbā, nevis sertifikāta dēļ."
           },
           {
             "title": "Jūsu īstie materiāli",
-            "text": "Nodarbības veidotas no jūsu īstajiem dokumentiem un sanāksmēm: prezentācijas, sarunas un e-pasts, ko pārrakstāt četras reizes."
+            "text": "Nodarbības veidojam no jūsu īstajiem dokumentiem un sanāksmēm: prezentācijām, pārrunām un e-pasta, ko pārrakstāt jau ceturto reizi."
           },
           {
             "title": "Rakstīšana, kas uzlabojas",
-            "text": "Jūsu rakstītā angļu valoda tiek pārbaudīta katru nedēļu."
+            "text": "Katru nedēļu pārbaudām jūsu rakstītos tekstus."
           }
         ]
       },
@@ -161,7 +161,11 @@
         "who": [
           {
             "title": "Skolēni",
-            "text": "Atbalsts Latvijas skolas programmai semestra laikā."
+            "text": "Atbalsts skolas latviešu valodas programmā visu mācību gadu."
+          },
+          {
+            "title": "Eksāmeni",
+            "text": "Latviešu valodas eksāmeni 9. un 12. klasē: ar iepriekšējo gadu darbiem un īstajiem uzdevumu veidiem."
           },
           {
             "title": "Dzīve Latvijā",
@@ -175,11 +179,15 @@
         "who": [
           {
             "title": "No alfabēta",
-            "text": "Iesācēji sāk ar alfabētu un turpina no tā."
+            "text": "Iesācēji sāk ar alfabētu un soli pa solim virzās tālāk."
           },
           {
             "title": "Līdz brīvai runai",
-            "text": "Locījumi parādās tad, kad tie vajadzīgi, nevis tabulā iekalšanai."
+            "text": "Locījumus apgūstam tad, kad tie vajadzīgi, nevis kā tabulu iekalšanai, un tā līdz brīvai runai."
+          },
+          {
+            "title": "Eksāmeni",
+            "text": "Krievu valodas kā svešvalodas eksāmeni 9. un 12. klasē."
           }
         ]
       },
@@ -189,11 +197,11 @@
         "who": [
           {
             "title": "Runājam no pirmās dienas",
-            "text": "Runāsiet jau pirmajā nodarbībā, ar kļūdām, un tieši tas ir mērķis."
+            "text": "Runāsiet jau pirmajā nodarbībā, ar kļūdām, un tieši tā tam jābūt."
           },
           {
             "title": "Gramatika, kad vajag",
-            "text": "Gramatika nāk tad, kad tā vajadzīga, ne agrāk."
+            "text": "Katrs gramatikas likums parādās tad, kad tas vajadzīgs sarunā, nevis nodaļu agrāk."
           }
         ]
       },
@@ -203,7 +211,11 @@
         "who": [
           {
             "title": "Locījumi uzreiz",
-            "text": "Locījumus un vārdu kārtību apgūstam uzreiz, bez atlikšanas. Tajos ir visa grūtība, un gaidīšana nepalīdz."
+            "text": "Locījumus un vārdu kārtību apgūstam uzreiz. Tajos ir galvenā grūtība, un atlikt tos nav jēgas."
+          },
+          {
+            "title": "Eksāmeni",
+            "text": "Goethe-Zertifikat un vācu valodas eksāmeni 9. un 12. klasē."
           }
         ]
       },
@@ -223,15 +235,19 @@
       },
       "mathematics": {
         "name": "Matemātika",
-        "level": "Skolas līmenis",
+        "level": "Skolas līmenis · Eksāmeni",
         "who": [
           {
             "title": "Skolēni",
-            "text": "Skolas līmeņa matemātika aptuveni no desmit gadiem. Skolēniem līdz 18 gadiem informējam vecāku."
+            "text": "Skolas līmeņa matemātika aptuveni no desmit gadiem. Skolēniem līdz 18 gadiem informējam vecākus."
+          },
+          {
+            "title": "Eksāmeni",
+            "text": "Eksāmeni 9. un 12. klasē un SAT matemātikas daļa."
           },
           {
             "title": "Īstais robs",
-            "text": "Visbiežāk grūtības četrpadsmit gadu vecumā ir neizprasta tēma no vienpadsmit gadu vecuma. Vispirms meklējam tieši to."
+            "text": "Visbiežāk grūtības 8. klasē ir neaizpildīts robs no 5. klases. Vispirms meklējam tieši to."
           }
         ]
       }
@@ -250,23 +266,28 @@
   },
   "about": {
     "latin": "(latīņu val.): saulains, saules sasildīts",
-    "title": "Skola, nosaukta saules gaismas vārdā.",
+    "title": "Skola, kas nosaukta saules gaismas vārdā.",
     "intro": "Skolu nosaucām par godu tam, kāda ir laba nodarbība: tas, kas bija auksts un neskaidrs, kļūst saprotams, un jūs aizejat ar vairāk enerģijas, nekā atnācāt.",
     "chapters": [
       {
         "title": "Kalni ir grūtais ceļš.",
-        "text": "Mācības ir kāpiens kalnā, un mēs to neslēpjam. Katrs skolēns nonāk līdz stāvam posmam: plato, grūtam eksāmenam, valodai, kas nekādi nepadodas. Tieši tur notiek īsts progress."
+        "text": "Mācības ir kāpiens kalnā, un mēs to neslēpjam. Ceļā katrs skolēns sastopas ar grūtībām: plato, grūtu eksāmenu, valodu, kas nekādi nepadodas. Tieši tur notiek īsts progress."
       },
       {
-        "title": "Lauri ir mācīšanās, kas nekad nebeidzas.",
-        "text": "Ar lauru vainagu kronēja tos, kas kaut ko apguvuši līdz meistarībai. Mums tas nozīmē mācīšanos, kas turpinās vienmēr — gan skolēniem, gan skolotājiem."
+        "title": "Saule ir pūles, kas ceļ jūs augšup.",
+        "text": "Ar katru nodarbību tā paceļas pār kalniem nedaudz augstāk. Pūles — jūsu un skolotāja kopā — pārvērš grūtu posmu redzamā progresā."
       },
       {
-        "title": "Aplis ir mūsu ģimene.",
-        "text": "Skolotāji, skolēni un vecāki — visi vienā pusē. Lai cik stāvs būtu kāpiens, jūs nekad neejat vienatnē."
+        "title": "Lauru vainags ir nebeidzama mācīšanās. Aplis ir mūsu ģimene.",
+        "text": "Ar lauru vainagu reiz kronēja tos, kas sasnieguši meistarību. Mums tas nozīmē: mācīšanās turpinās visu mūžu. Apkārt vijas viena nepārtraukta līnija: skolotāji, skolēni un vecāki — vienā pusē. Lai cik stāvs būtu kāpiens, jūs neesat vieni."
       }
     ],
-    "motto_text": "Caur ērkšķiem uz zvaigznēm. Tas ir mūsu moto un solījums, kas slēpjas aiz katras nodarbības.",
+    "motto_text": "Caur ērkšķiem uz zvaigznēm: mūsu moto un solījums, kas ir katras nodarbības pamatā. Ērkšķi ir īsti: likums, kas nepaliek prātā, neveiksmīgs tests, mēnesis bez progresa. Arī zvaigznes ir īstas: vajadzīgais rezultāts, vieta universitātē, saruna, ko beidzot spējat uzturēt. Šajā ceļā mēs turam trīs solījumus.",
+    "promises": [
+      "**60 minūtes** individuāli",
+      "Nodarbības pārcelšana — **12 stundas** iepriekš",
+      "Skolotāja maiņa — **jebkurā brīdī**"
+    ],
     "logo_title": "Apricus logotips"
   },
   "langs": {
@@ -279,10 +300,9 @@
   },
   "team": {
     "title": "Cilvēki, kas jūs patiešām mācīs.",
-    "lead": "Astoņi skolotāji, un komanda aug. Atveriet profilu, lai uzzinātu par pieredzi un kvalifikāciju.",
+    "lead": "Astoņi skolotāji, un komanda aug. Šeit ir daži no viņiem — viņu pašu vārdiem.",
     "list_label": "Skolotāji",
     "dialog_label": "Skolotājs",
-    "card_more": "Pieredze un kvalifikācija",
     "qual_title": "Kvalifikācija",
     "qual_todo": "Kvalifikācija tiks pievienota",
     "people": {
@@ -295,14 +315,16 @@
           "Trīspadsmit gadu pedagoģiskā pieredze",
           "Sagatavošana IELTS eksāmenam"
         ],
-        "quote": "“Es mācu jau trīspadsmit gadus un esmu sapratis: progress nerodas tikai no metodes. Tas rodas no uzmanības. Pamanīt, kad skolēnam ir garlaicīgi, kad viņš izliekas, ka saprot, un kad līdz izpratnei trūkst tikai viena skaidrojuma. Apricus ir veidots tā, lai šāda uzmanība būtu norma, nevis izņēmums.”"
+        "quote": "“Es mācu jau trīspadsmit gadus un esmu sapratis: progress nerodas tikai no metodes. Tas rodas no uzmanības. Pamanīt, kad skolēnam ir garlaicīgi, kad viņš izliekas, ka saprot, un kad līdz izpratnei trūkst tikai viena skaidrojuma. Apricus ir veidots tā, lai šāda uzmanība būtu norma, nevis izņēmums.”",
+        "card_quote": "“Progress nerodas tikai no metodes. Tas rodas no uzmanības.”"
       },
       "JG": {
         "role": "Angļu un latviešu valodas skolotāja",
         "bio": "Māca angļu un latviešu valodu, skaidro latviski, krieviski vai angliski.",
         "speaks": "Runā: latviešu · krievu · angļu",
         "quals": [],
-        "quote": "“Savās nodarbībās es vienmēr cenšos saprast skolēnus: kā viņi jūtas, kā domā. Es mudinu viņus ticēt sev, lai kas arī notiktu. Es pieskaros nākotnei. Es mācu.”"
+        "quote": "“Savās nodarbībās es vienmēr cenšos saprast skolēnus: kā viņi jūtas, kā domā. Es mudinu viņus ticēt sev, lai kas arī notiktu. Es pieskaros nākotnei. Es mācu.”",
+        "card_quote": "“Es mudinu skolēnus ticēt sev, lai kas arī notiktu. Es pieskaros nākotnei. Es mācu.”"
       },
       "KA": {
         "role": "Angļu valodas skolotājs",
@@ -332,16 +354,16 @@
     "title": "Jautājumi, ko mums uzdod visbiežāk.",
     "items": [
       {
-        "q": "Cik maksā nodarbības un kā par tām maksāt?",
+        "q": "Cik maksā nodarbības un kad par tām jāmaksā?",
         "a": [
-          "Lielākā daļa skolēnu izvēlas mēneša paketi: 8 nodarbības mēnesī par €176, tas ir €22 par nodarbību. Angļu valoda eksāmeniem — €209,99 mēnesī, biznesa angļu valoda — €259,99 mēnesī, “Semestra palīgs” skolēniem — €259,99 par semestri. Viena nodarbība — €25.",
+          "Lielākā daļa skolēnu izvēlas mēneša paketi: 8 nodarbības mēnesī par €176, tas ir €22 par nodarbību. “Angļu valoda eksāmeniem” — €209,99 mēnesī, “Biznesa angļu valoda” — €259,99 mēnesī, “Semestra palīgs” skolēniem — €259,99 par semestri. Viena nodarbība (“Skolotājs uz stundu”) — €25.",
           "Paketi apmaksā iepriekš, katra mēneša vai semestra sākumā."
         ]
       },
       {
         "q": "Kā notiek nodarbība?",
         "a": [
-          "Katra nodarbība notiek tiešraidē, tiešsaistē un individuāli: 60 minūtes ar skolotāju Zoom vai Google Meet. Starp nodarbībām jūs trenējaties mūsu platformā ar MI runāšanas treneri un mācību materiāliem."
+          "Katra nodarbība notiek tiešraidē, tiešsaistē un individuāli: 60 minūtes ar skolotāju Zoom vai Google Meet. Starp nodarbībām jūs pildāt mājasdarbus un strādājat ar materiāliem, ko izvēlas skolotājs. Drīzumā būs pieejams arī MI runāšanas treneris praksei starp nodarbībām."
         ]
       },
       {
@@ -357,15 +379,15 @@
         ]
       },
       {
-        "q": "Vai jūs gatavojat Latvijas centralizētajiem eksāmeniem?",
+        "q": "Vai jūs gatavojat eksāmeniem 9. un 12. klasē?",
         "a": [
-          "Jā, tas ir viens no mūsu galvenajiem virzieniem. Gatavojam centralizētajiem eksāmeniem angļu valodā, latviešu valodā un matemātikā, izmantojot iepriekšējo gadu eksāmenus un tieši tādus pašus uzdevumu veidus, lai eksāmenā nekas nebūtu jauns. Labākie rezultāti ir tad, ja gatavošanos sāk gadu vai divus pirms eksāmena."
+          "Jā, tas ir viens no mūsu galvenajiem virzieniem. Gatavojam eksāmeniem 9. klasē un centralizētajiem eksāmeniem 12. klasē angļu valodā, latviešu valodā, matemātikā, krievu valodā un vācu valodā, izmantojot iepriekšējo gadu darbus un tieši tādus pašus uzdevumu veidus, lai eksāmenā nekas nebūtu jauns. Labākie rezultāti ir tad, ja gatavošanos sāk gadu vai divus pirms eksāmena."
         ]
       },
       {
         "q": "Kurš eksāmens man vajadzīgs: IELTS, TOEFL vai SAT?",
         "a": [
-          "IELTS un TOEFL apliecina jūsu angļu valodu universitātēm, vīzām un darbam ārzemēs. SAT vajadzīgs uzņemšanai ASV universitātēs. Ja neesat drošs, kas vajadzīgs jūsu mērķim, noskaidrosim to kopā, pirms pavadāt mēnesi, gatavojoties nepareizajam eksāmenam."
+          "IELTS un TOEFL apliecina jūsu angļu valodas līmeni universitātēm, darba devējiem un migrācijas iestādēm ārzemēs, un katra no tām pati nosaka, kuru testu un kādu rezultātu pieņem. SAT vajadzīgs uzņemšanai ASV universitātēs, un mēs gatavojam abām tā daļām: lasīšanai un rakstīšanai, kā arī matemātikai. Ja nezināt, kurš eksāmens vajadzīgs jūsu mērķim, noskaidrosim to kopā, pirms veltāt mēnesi gatavošanai nepareizajam eksāmenam."
         ]
       },
       {
@@ -383,7 +405,7 @@
       {
         "q": "Es daudz saprotu, bet sastingstu, kad jārunā. Vai varat palīdzēt?",
         "a": [
-          "Tā ir visbiežākā problēma. MI runāšanas treneris ļauj katru dienu trenēties runāt skaļi starp nodarbībām, bet sarunu klubs vairākās valodās dod īstu sarunu nelielā grupā skolotāja vadībā."
+          "Tā ir visbiežākā problēma. Individuālajās nodarbībās jūs runājat daudz vairāk nekā grupā, bet sarunu klubs vairākās valodās dod īstu sarunu nelielā grupā skolotāja vadībā. Drīzumā būs pieejams arī MI treneris ikdienas runāšanas praksei."
         ]
       },
       {
@@ -414,7 +436,7 @@
       {
         "label": "Pirmā nodarbība",
         "title": "Iepazīstieties ar skolotāju.",
-        "text": "Pirmā nodarbība nosaka jūsu līmeni un jau iemāca kaut ko īstu."
+        "text": "Pirmā nodarbība nosaka jūsu līmeni un jau iemāca kaut ko noderīgu."
       },
       {
         "label": "Jūsu plāns",
@@ -424,7 +446,7 @@
       {
         "label": "Nodarbības",
         "title": "Mācieties katru nedēļu un sekojiet savam progresam.",
-        "text": "Regulāras nodarbības ar skolotāju, bet starp tām sarunu klubs un prakse ar MI. Mēs sekojam jūsu progresam, un jūs to vienmēr redzat."
+        "text": "Regulāras nodarbības ar skolotāju, bet starp tām sarunu klubs. Mēs sekojam jūsu progresam, un jūs to vienmēr redzat."
       },
       {
         "label": "Grūtais posms",
@@ -433,13 +455,13 @@
       },
       {
         "label": "Kontrolpunkti",
-        "title": "Redziet, cik tālu esat ticis.",
+        "title": "Redziet, cik daudz jau paveikts.",
         "text": "Regulāri pārskati parāda, kas uzlabojies un kas sekos tālāk."
       },
       {
         "label": "Jūsu mērķis",
         "title": "Sasniedziet mērķi, kura dēļ atnācāt.",
-        "text": "Nokārtots eksāmens, pārcelšanās uz ārzemēm, saruna, ko beidzot spējat uzturēt."
+        "text": "Vajadzīgais eksāmena rezultāts, vieta universitātē, pārcelšanās uz ārzemēm, saruna, ko beidzot spējat uzturēt."
       }
     ]
   },
@@ -460,29 +482,34 @@
     "back": "Atpakaļ",
     "continue": "Tālāk",
     "q_email": "Un jūsu e-pasts?",
-    "err_email": "Šķiet, e-pastā ir kļūda.",
+    "err_email": "Šķiet, e-pasta adresē ir kļūda. Pārbaudiet to.",
     "send": "Nosūtīt pieteikumu",
     "consent_a": "Nosūtot jūs piekrītat, ka Apricus izmanto šos datus jūsu pieteikuma apstrādei, kā aprakstīts",
     "consent_link": "privātuma paziņojumā",
     "thanks_title": "Pieteikums saņemts.",
-    "thanks_text": "Mēs sazināsimies ar jums WhatsApp dažu stundu laikā, vēlākais dienas laikā, lai vienotos par pirmo nodarbību.",
+    "thanks_text": "Mēs sazināsimies ar jums dienas laikā, parasti dažu stundu laikā, lai vienotos par pirmo nodarbību.",
     "preview_note": "Tikai priekšskatījums: nekas netika nosūtīts.",
     "prefer_write": "Ērtāk uzrakstīt?"
   },
   "footer": {
-    "school_name": "Apricus Online School",
-    "about": "Individuālas tiešsaistes nodarbības valodās, sagatavošanās eksāmeniem, biznesa angļu valoda, matemātika un programmēšana. Atrodamies Rīgā, mācām visā pasaulē.",
-    "school": "Skola",
-    "help": "Palīdzība",
-    "privacy": "Privātums",
-    "careers": "Vakances",
-    "hiring": "Meklējam skolotājus: fizika, ķīmija, japāņu valoda",
-    "send_cv": "Nosūtīt CV",
+    "about": "Individuālas tiešsaistes nodarbības un sagatavošana eksāmeniem. Atrodamies Rīgā, mācām visā pasaulē.",
     "contact": "Kontakti",
-    "hours": "P–S, 09:00–21:00 (Rīgas laiks)",
+    "hours_title": "Darba laiks",
+    "hours_days": "No pirmdienas līdz sestdienai",
+    "hours_time": "09:00–21:00 pēc Rīgas laika",
+    "open": "Šobrīd strādājam",
+    "open_note": "Parasti atbildam dažu stundu laikā.",
+    "closed": "Šobrīd nestrādājam",
+    "back_today": "Atbildēsim šodien no 09:00.",
+    "back_tomorrow": "Atbildēsim rīt no 09:00.",
+    "back_monday": "Atbildēsim pirmdien no 09:00.",
+    "your_time": "Pēc jūsu laika: {from}–{to}.",
+    "careers": "Vakances",
+    "hiring": "Meklējam fizikas, ķīmijas un japāņu valodas skolotājus",
+    "send_cv": "Nosūtīt CV",
+    "privacy": "Privātums",
     "copyright": "© 2026 Apricus Online School",
-    "night_sky_credit": "Nakts debesis: ESO/S. Brunier, CC BY 4.0",
-    "location": "Rīga, Latvija · Mācām visā pasaulē"
+    "night_sky_credit": "Nakts debesis: ESO/S. Brunier, CC BY 4.0"
   },
   "privacy": {
     "meta_title": "Privātuma paziņojums | Apricus Online School",
