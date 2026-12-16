@@ -74,4 +74,4 @@ Concise, direct, warm, specific. Plain verbs, sentence case, active voice. Name 
 8. How it works: seven steps, application to goal.
 9. Apply: three short questions, plus WhatsApp.
 
-Every section should move a visitor one step closer to applying. "Apply now" is the main call to action everywhere.
+Every section should move a visitor one step closer to applying. "Apply now" is the main call to action everywhere except the header, which has "Log in" for the study platform (Elio, 16 Dec 2026).

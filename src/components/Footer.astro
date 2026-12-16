@@ -1,8 +1,8 @@
 ---
 /* Footer (Elio's brief, 16 Dec 2026). The visitor has seen the whole page and the Apply section is just above, so the
-   footer doesn't sell or repeat the menu: it says who we are, how and when to reach a person (a live "open now" from
-   the time in Riga, and the hours in the visitor's own time when they are elsewhere), careers, and the legal line.
-   Four short columns on one grid; the legal row sits on the same grid so everything lines up. No programme list.
+   footer doesn't sell or repeat the menu: it says who we are, how to reach a person, our hours and careers (one
+   column, Elio 16 Dec 2026), and on the right the visitor's own time: a live clock, "open now" from the time in Riga,
+   and our hours in their time when they are elsewhere (shown only with JS). Four short columns on one grid; the legal row sits on the same grid so everything lines up. No programme list.
    The name is text, never the logo. Behaviour: public/js/site.js "Footer". */
 import { LANGS, useT, type Lang } from '../i18n';
 import { CONTACT } from '../data/site';
@@ -33,14 +33,16 @@ const LANG_NAME: Record<Lang, string> = { en: 'English', ru: 'Русский', l
       <div>
         <h2>{t('footer.hours_title')}</h2>
         <p>{t('footer.hours_days')}<br>{t('footer.hours_time')}</p>
-        <p class="foot-status" hidden data-open={t('footer.open')} data-closed={t('footer.closed')} data-open-note={t('footer.open_note')} data-today={t('footer.back_today')} data-tomorrow={t('footer.back_tomorrow')} data-monday={t('footer.back_monday')} data-yours={t('footer.your_time')}><i class="foot-dot"></i><b></b></p>
-        <p class="foot-note" hidden></p>
-        <p class="foot-note foot-local" hidden></p>
-      </div>
-      <div>
-        <h2>{t('footer.careers')}</h2>
+        <h2 class="foot-next">{t('footer.careers')}</h2>
         <p>{t('footer.hiring')}.</p>
         <ul class="foot-list"><li><a href={cv}>{t('footer.send_cv')}</a></li></ul>
+      </div>
+      <div class="foot-now" hidden>
+        <h2>{t('footer.now_title')}</h2>
+        <p class="foot-clock"></p>
+        <p class="foot-status" data-open={t('footer.open')} data-closed={t('footer.closed')} data-open-note={t('footer.open_note')} data-today={t('footer.back_today')} data-tomorrow={t('footer.back_tomorrow')} data-monday={t('footer.back_monday')} data-yours={t('footer.your_time')}><i class="foot-dot"></i><b></b></p>
+        <p class="foot-note"></p>
+        <p class="foot-note foot-local" hidden></p>
       </div>
     </div>
     <div class="foot-legal">

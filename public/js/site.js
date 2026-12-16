@@ -629,11 +629,12 @@
     pick(0);
   });
 
-  /* Footer: a live "open now" from the time in Riga (lessons Monday to Saturday, 09:00 to 21:00), when we're back if
-     closed, and the hours in the visitor's own time when they are elsewhere. Without JS the hours stay as plain text. */
+  /* Footer, right column: the visitor's own time (a live clock), "open now" from the time in Riga (lessons Monday to
+     Saturday, 09:00 to 21:00), when we're back if closed, and our hours in the visitor's time when they are elsewhere.
+     Without JS the column stays hidden and the hours are plain text in the column beside it. */
   document.querySelectorAll('.foot-status').forEach(st => {
-    const d = st.dataset, dot = st.querySelector('.foot-dot'), state = st.querySelector('b');
-    const [note, local] = st.parentElement.querySelectorAll('.foot-note');
+    const d = st.dataset, dot = st.querySelector('.foot-dot'), state = st.querySelector('b'), col = st.parentElement;
+    const [note, local] = col.querySelectorAll('.foot-note'), clock = col.querySelector('.foot-clock');
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const wall = tz => {
       const o = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
@@ -651,10 +652,16 @@
       note.textContent = open ? d.openNote : (r.day <= 5 && r.min < 540) ? d.today : ((r.day === 5 && r.min >= 1260) || r.day === 6) ? d.monday : d.tomorrow;
       local.textContent = d.yours.replace('{from}', hhmm(540 + diff)).replace('{to}', hhmm(1260 + diff));
       local.hidden = !diff;
+      clock.textContent = hhmm(r.min + diff);
     };
-    tick(); setInterval(tick, 60000);
-    st.hidden = note.hidden = false;
+    // on the minute, so the clock never lags
+    const loop = () => { tick(); setTimeout(loop, 60050 - Date.now() % 60000); };
+    loop();
+    col.hidden = false;
   });
+
+  /* Phone menu: "Log in" opens its note, so the menu folds away behind it */
+  document.querySelectorAll('.menu-acct').forEach(b => b.addEventListener('click', () => { b.closest('details').open = false; }));
 
   /* One-page nav: mark the section you are reading. A fine line glides under its name in the header (transform only)
      and fades away above the first section; the first time it appears it starts in place rather than sliding in. */

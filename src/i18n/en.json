@@ -10,6 +10,9 @@
     "faq": "FAQ",
     "how": "How it works",
     "apply": "Apply now",
+    "login": "Log in",
+    "login_title": "The study platform opens soon",
+    "login_soon": "Students, parents and teachers will log in here.",
     "menu": "Menu",
     "main": "Main",
     "language": "Language"
@@ -22,7 +25,7 @@
   },
   "hero": {
     "title": "On exam day, nothing will catch you off guard.",
-    "lead": "Preparation for the Latvian state exams, IELTS, TOEFL and SAT. English, Latvian, Russian, Spanish, German, Portuguese, Mathematics and Programming. Live online lessons, one to one, with a plan built around your deadline.",
+    "lead": "Preparation for the Latvian state exams, IELTS, TOEFL and SAT. English, Latvian, Russian, Spanish, German, Portuguese, Mathematics and Programming. Live online lessons, one to one, with a plan built around your deadline and goal.",
     "see_programmes": "See the programmes",
     "photo_alt": "Elyor in a full classroom of students"
   },
@@ -495,6 +498,7 @@
     "about": "One-to-one online lessons and exam preparation. Based in Riga, teaching worldwide.",
     "contact": "Contact",
     "hours_title": "Hours",
+    "now_title": "Your time",
     "hours_days": "Monday to Saturday",
     "hours_time": "09:00–21:00, Riga time",
     "open": "Open now",
@@ -503,7 +507,7 @@
     "back_today": "Back today at 09:00.",
     "back_tomorrow": "Back tomorrow at 09:00.",
     "back_monday": "Back on Monday at 09:00.",
-    "your_time": "That's {from}–{to} your time.",
+    "your_time": "Our hours in your time: {from}–{to}.",
     "careers": "Careers",
     "hiring": "We're hiring physics, chemistry and Japanese teachers",
     "send_cv": "Send your CV",

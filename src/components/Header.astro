@@ -1,4 +1,6 @@
 ---
+/* Header. "Log in" sits where "Apply now" was (Elio, 16 Dec 2026: Apply now is on the page three times already).
+   Until the study platform is live it opens a short note; then point it at the login page. */
 import { LANGS, LANG_LABEL, useT, type Lang } from '../i18n';
 interface Props { lang: Lang; path?: string }
 const { lang, path = '' } = Astro.props;
@@ -11,10 +13,11 @@ const links = NAV.map(([k, id]) => ({ label: t(k), href: `${home}#${id}` }));
   <div class="wrap">
     <a class="brand" href={home}>Apricus</a>
     <nav class="nav" aria-label={t('nav.main')}>{links.map(l => <a href={l.href}>{l.label}</a>)}<span class="nav-line" aria-hidden="true"></span></nav>
-    <a class="btn btn-primary nav-apply" href={`${home}#book`}>{t('nav.apply')}</a>
+    <button type="button" class="acct" popovertarget="acct-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.6-3.9 3.6-6 7.5-6s6.9 2.1 7.5 6" /></svg><span>{t('nav.login')}</span></button>
     <div class="lang" aria-label={t('nav.language')}>{LANGS.map(l => <a href={`/${l}/${path}`} aria-current={l === lang ? 'page' : undefined} hreflang={l} lang={l}>{LANG_LABEL[l]}</a>)}</div>
     <details class="menu"><summary>{t('nav.menu')}</summary>
-      <nav aria-label={t('nav.main')}>{links.map(l => <a href={l.href}>{l.label}</a>)}</nav>
+      <nav aria-label={t('nav.main')}>{links.map(l => <a href={l.href}>{l.label}</a>)}<button type="button" class="menu-acct" popovertarget="acct-note">{t('nav.login')}</button></nav>
     </details>
+    <div id="acct-note" class="acct-note" popover><p class="acct-t">{t('nav.login_title')}</p><p>{t('nav.login_soon')}</p><button type="button" class="acct-x" popovertarget="acct-note" popovertargetaction="hide">{t('programmes.close')}</button></div>
   </div>
 </header>

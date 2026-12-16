@@ -10,6 +10,9 @@
     "faq": "Jautājumi",
     "how": "Kā tas notiek",
     "apply": "Pieteikties",
+    "login": "Pieslēgties",
+    "login_title": "Mācību platforma drīzumā sāks darboties",
+    "login_soon": "Šeit pieslēgsies skolēni, vecāki un skolotāji.",
     "menu": "Izvēlne",
     "main": "Galvenā izvēlne",
     "language": "Valoda"
@@ -22,7 +25,7 @@
   },
   "hero": {
     "title": "Eksāmenā nekas jūs nepārsteigs.",
-    "lead": "Sagatavošana eksāmeniem 9. un 12. klasē, IELTS, TOEFL un SAT. Angļu, latviešu, krievu, spāņu, vācu, portugāļu valoda, matemātika un programmēšana. Individuālas tiešsaistes nodarbības un plāns, kas pielāgots jūsu termiņam.",
+    "lead": "Sagatavošana eksāmeniem 9. un 12. klasē, IELTS, TOEFL un SAT. Angļu, latviešu, krievu, spāņu, vācu, portugāļu valoda, matemātika un programmēšana. Individuālas tiešsaistes nodarbības un plāns, kas pielāgots jūsu termiņam un mērķim.",
     "see_programmes": "Skatīt programmas",
     "photo_alt": "Elyor auditorijā, kas pilna ar studentiem"
   },
@@ -495,6 +498,7 @@
     "about": "Individuālas tiešsaistes nodarbības un sagatavošana eksāmeniem. Atrodamies Rīgā, mācām visā pasaulē.",
     "contact": "Kontakti",
     "hours_title": "Darba laiks",
+    "now_title": "Jūsu laiks",
     "hours_days": "No pirmdienas līdz sestdienai",
     "hours_time": "09:00–21:00 pēc Rīgas laika",
     "open": "Šobrīd strādājam",
@@ -503,7 +507,7 @@
     "back_today": "Atbildēsim šodien no 09:00.",
     "back_tomorrow": "Atbildēsim rīt no 09:00.",
     "back_monday": "Atbildēsim pirmdien no 09:00.",
-    "your_time": "Pēc jūsu laika: {from}–{to}.",
+    "your_time": "Mūsu darba laiks pēc jūsu laika: {from}–{to}.",
     "careers": "Vakances",
     "hiring": "Meklējam fizikas, ķīmijas un japāņu valodas skolotājus",
     "send_cv": "Nosūtīt CV",
